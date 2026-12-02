@@ -188,7 +188,7 @@ async function phaseAvant(home: string) {
   check("C07-PROFILE", "profil personnel : toutes les chaînes ouvertes, base personnelle, " + expectedMigrations + " migrations du dépôt", (status.json.chains as { enabled: boolean }[]).every(x => x.enabled) && (status.json.database as Json).name === "probant_personnel" && (status.json.database as Json).migrationsApplied === expectedMigrations, status.json);
   // Dossier : un double envoi retrouve le même dossier.
   // Un dossier par exécution : la recette est rejouable sur le même profil.
-  const dossierInput = { legalName: "Recette C07 SAS · " + new Date().toISOString().slice(0, 19), siren: "552100554", financialYear: "2024" };
+  const dossierInput = { legalName: "Recette C07 SAS · " + new Date().toISOString().slice(0, 19), siren: "999999999", financialYear: "2024" };
   const [d1, d2] = await Promise.all([body(await c.post("/api/local/dossiers", dossierInput)), body(await c.post("/api/local/dossiers", dossierInput))]);
   const dossierId = String((d1.json.dossier as Json).id);
   check("C07-DOSSIER-DOUBLE", "double envoi de création du dossier : un seul dossier", (d1.json.dossier as Json).id === (d2.json.dossier as Json).id && [d1.json.created, d2.json.created].filter(Boolean).length === 1, { d1: d1.status, d2: d2.status });
@@ -254,8 +254,8 @@ async function phaseAvant(home: string) {
   check("C07-EXPORT-REVIEW", "l'export nomme la relecture personnelle", html.includes("Relecture personnelle nommée — "), html.match(/Relecture personnelle nommée — [^<]{0,80}/)?.[0] ?? "absent");
   // Dépôt FEC n° 1 : complet avant l'arrêt (stockage local + traitement local).
   const fec1 = syntheticFec(200), fecKey1 = "recette-c07-fec1-" + randomUUID().slice(0, 8);
-  writeFileSync(join(PIECES, "552100554FEC20241231.txt"), fec1);
-  const [s1, s1b] = await Promise.all([startFec(c, dossierId, "552100554FEC20241231.txt", fec1, fecKey1), startFec(c, dossierId, "552100554FEC20241231.txt", fec1, fecKey1)]);
+  writeFileSync(join(PIECES, "999999999FEC20241231.txt"), fec1);
+  const [s1, s1b] = await Promise.all([startFec(c, dossierId, "999999999FEC20241231.txt", fec1, fecKey1), startFec(c, dossierId, "999999999FEC20241231.txt", fec1, fecKey1)]);
   check("C07-FEC-DOUBLE", "double envoi de l'intention FEC (même clé) : un seul job", s1.jobId === s1b.jobId, { jobs: [s1.jobId, s1b.jobId] });
   const put1 = await putFec(s1.upload!, fec1);
   const job1 = await completeFec(c, dossierId, s1.jobId);
@@ -267,8 +267,8 @@ async function phaseAvant(home: string) {
   check("C07-FEC-WRITE-ONCE", "un second envoi vers la même autorisation ne remplace pas l'original", rePut.status >= 400 && sha256(readFileSync(local1)) === sha256(fec1), { status: rePut.status });
   // Dépôt FEC n° 2 : interrompu (octets reçus, finalisation non faite) par l'arrêt du serveur.
   const fec2 = syntheticFec(300, 1000), fecKey2 = "recette-c07-fec2-" + randomUUID().slice(0, 8);
-  writeFileSync(join(PIECES, "552100554FEC20241231-v2.txt"), fec2);
-  const s2 = await startFec(c, dossierId, "552100554FEC20241231-v2.txt", fec2, fecKey2);
+  writeFileSync(join(PIECES, "999999999FEC20241231-v2.txt"), fec2);
+  const s2 = await startFec(c, dossierId, "999999999FEC20241231-v2.txt", fec2, fecKey2);
   const put2 = await putFec(s2.upload!, fec2);
   check("C07-FEC-INTERRUPTED", "dépôt n° 2 reçu puis interrompu avant finalisation", put2.status === 200 && s2.status === "uploading", { put: put2.status, status: s2.status });
   const state = { fec: { snapshotHash: snap1.hash, snapshotVersion: snap1.version, job1: s1.jobId, job2: s2.jobId, key2: fecKey2, fec2Sha256: sha256(fec2), fec1Sha256: sha256(fec1), localPiece1: local1 },
@@ -320,8 +320,8 @@ async function complete() {
     const snap = await snapshotOf(c, avant.dossierId);
     check("C07-REPRISE-FEC-SNAPSHOT", "REPRISE : même synthèse FEC persistante (empreinte et version)", snap.hash === avant.fec.snapshotHash && snap.version === avant.fec.snapshotVersion, { hash: snap.hash });
     // Comme l'écran Dépôt : rejouer l'intention (même clé), renvoyer le fichier si une autorisation revient, finaliser.
-    const fec2 = readFileSync(join(PIECES, "552100554FEC20241231-v2.txt"));
-    const again = await startFec(c, avant.dossierId, "552100554FEC20241231-v2.txt", fec2, avant.fec.key2);
+    const fec2 = readFileSync(join(PIECES, "999999999FEC20241231-v2.txt"));
+    const again = await startFec(c, avant.dossierId, "999999999FEC20241231-v2.txt", fec2, avant.fec.key2);
     const rePut = again.upload ? await putFec(again.upload, fec2) : null;
     const job2 = await completeFec(c, avant.dossierId, avant.fec.job2);
     const snap2 = await snapshotOf(c, avant.dossierId);

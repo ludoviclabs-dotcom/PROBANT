@@ -149,7 +149,7 @@ describe("mode FEC direct", () => {
       dossierId: "legacy-2024",
       nomFichier: "grand-livre-2024.txt",
       fingerprint: "fixture-fingerprint",
-      siren: "552100554",
+      siren: "999999999",
       referentielVersion: "fec-2026.1",
       admissibilite: [],
       analyse: [],

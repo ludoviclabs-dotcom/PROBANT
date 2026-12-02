@@ -52,7 +52,7 @@ describe.skipIf(!databaseUrl)("C07 — dépôt FEC local : stockage disque, trai
     service = new DirectUploadService(repository, storage, queue, LIMITS, new UploadQuotaService(new DrizzleUploadQuotaStore(db), { ratePerMinute: 30, filesPerDay: 100, bytesPerDay: 1_000_000_000 }));
   }, 30000);
   afterAll(async () => { await closeDatabaseForTests(); if (client) await client.end(); if (root) rmSync(root, { recursive: true, force: true }); });
-  const start = (bytes: Buffer, key: string, name = "552100554FEC20241231.txt") => service.start({ organizationId: org, dossierId: dossier, fileName: name, documentType: "fec", contentType: "text/plain", contentLength: bytes.length,
+  const start = (bytes: Buffer, key: string, name = "999999999FEC20241231.txt") => service.start({ organizationId: org, dossierId: dossier, fileName: name, documentType: "fec", contentType: "text/plain", contentLength: bytes.length,
     checksumSha256Base64: createHash("sha256").update(bytes).digest("base64"), idempotencyKey: key, parserVersion: FEC_STREAM_PARSER_VERSION, requestId: randomUUID(), expiresInSeconds: 900 });
   async function settled(jobId: string) {
     for (let i = 0; i < 100; i++) { const r = await repository.getUploadIntent(org, dossier, jobId); if (r && ["completed", "failed", "quarantined"].includes(r.job.status)) return r; await new Promise(res => setTimeout(res, 100)); }
@@ -70,7 +70,7 @@ describe.skipIf(!databaseUrl)("C07 — dépôt FEC local : stockage disque, trai
   });
 
   it("envoi, finalisation, traitement local et synthèse persistante ; pièce écrite une fois sur disque", async () => {
-    const bytes = fec(50), started = await start(bytes, "c07-nominal-" + randomUUID(), "552100554FEC20241231-b.txt");
+    const bytes = fec(50), started = await start(bytes, "c07-nominal-" + randomUUID(), "999999999FEC20241231-b.txt");
     expect(started.upload?.url.startsWith("http://127.0.0.1:3210/api/local/objects?grant=")).toBe(true);
     await storage.receive(new URL(started.upload!.url).searchParams.get("grant")!, "text/plain", new Blob([new Uint8Array(bytes)]).stream());
     expect(await service.complete({ organizationId: org, dossierId: dossier, jobId: started.jobId })).toEqual({ jobId: started.jobId, status: "uploaded" });
@@ -84,7 +84,7 @@ describe.skipIf(!databaseUrl)("C07 — dépôt FEC local : stockage disque, trai
   });
 
   it("un dépôt reçu mais non publié (arrêt du serveur) est retrouvé dans l'état PostgreSQL et traité", async () => {
-    const bytes = fec(30), started = await start(bytes, "c07-reprise-" + randomUUID(), "552100554FEC20241231-c.txt");
+    const bytes = fec(30), started = await start(bytes, "c07-reprise-" + randomUUID(), "999999999FEC20241231-c.txt");
     await storage.receive(new URL(started.upload!.url).searchParams.get("grant")!, "text/plain", new Blob([new Uint8Array(bytes)]).stream());
     // Arrêt simulé entre la réception et la publication : l'intention est marquée reçue, rien n'est mis en file.
     const intent = (await repository.getUploadIntent(org, dossier, started.jobId))!;

@@ -62,7 +62,7 @@ Après correctifs : 0 `critical`, **0 `high`**, 21 `moderate` —
 | `undici` — 7 avis (EventSource, SRI, content-encoding, redirections, TLS, WebSocket, decompress) | high | `undici@6.29.0` sous `@vercel/blob`, `undici@7.30.0` sous `jsdom` | `npm update undici` → 6.29.1 et 7.30.1, dans les plages déjà déclarées | **PASS** |
 | `@vercel/blob`, `@vercel/oidc`, `@vercel/oidc-aws-credentials-provider`, `@vercel/cli-config` | high | Aucun avis propre : chaîne `… → @vercel/cli-config → zod@4.1.11`. La dernière `@vercel/cli-config` (0.3.5) épingle encore `zod` 4.1.11 | `overrides: { "@vercel/cli-config": { "zod": "$zod" } }` — aligne ce seul parent sur le `zod` direct (4.6.7). À retirer quand `@vercel/cli-config` publiera une version sur `zod` ≥ 4.6.6 | **PASS** |
 | `zod` — GHSA-mrhx-c7xc-m3w5 (mémoire épuisée par un tableau surdimensionné, plage `< 4.6.6`) | high | `zod@3.25.76`, direct, dernière 3.x publiée. Le correctif 4.6.6 ne touche que `v4/core` : aucune version 3.x ni le sous-chemin `zod/v3` ne sont corrigés | Migration `zod` → `^4.6.7`, décidée par l'utilisateur le 02/11/2026 (détail ci-dessous). Passer par `zod/v3` aurait fait taire l'audit sans corriger le code exécuté — refusé | **PASS** |
-| `minimatch` GHSA-g3hv-75wg-m249 et ses 20 dépendants (`eslint`, `@typescript-eslint/*`, `exceljs` → `archiver`…) | moderate | Outillage ESLint et `exceljs` | Non bloquant (`--audit-level=high`) ; npm ne propose que des rétrogradations majeures (`eslint` 4, `exceljs` 4.1.1) — refusées | **NOT_TESTED** |
+| `minimatch` GHSA-g3hv-75wg-m249 et ses 20 dépendants (`eslint`, `@typescript-eslint/*`, `exceljs` → `archiver`…) | moderate | Outillage ESLint et `exceljs` | Non bloquant (`--audit-level=high`) ; npm ne propose que des rétrogradations majeures (`eslint` 4, `exceljs` 4.1.1) — refusées. **Mis à jour le 02/12/2026 (PR #111)** : `npm audit fix` remonte `@typescript-eslint/*` en 8.74.0, qui embarque `minimatch` 11.0.10, hors de la plage vulnérable, sans rétrogradation. Voir 1.2 ter | **PASS** |
 
 **Migration zod 4.** Les 119 imports `from "zod"` sont inchangés. Trois
 écarts de l'API, relevés par `tsc` et par 56 échecs du projet vitest `unit` lors
@@ -78,6 +78,22 @@ Changements silencieux vérifiés : les 45 UUID littéraux du dépôt respectent
 RFC 9562 exigée par `.uuid()` ; les `.optional().default("")` du FEC gardent
 leur effet ; seul `ZodIssueCode.custom` est employé ; seule la route des
 ajustements renvoie des messages zod, tous personnalisés.
+
+### 1.2 ter Campagne du 02/12/2026
+
+Base `c8b863d` (main) : 1 `critical`, 7 `moderate` — job « dependency scan ·
+SBOM » rouge sur `main` à partir de la publication de l'avis `cross-spawn`.
+Après `npm audit fix` (PR #111, seul `package-lock.json` change) : **0
+vulnérabilité**, `npm audit --audit-level=high` **PASS**.
+
+| Avis | Sévérité | Origine réelle | Décision | Statut |
+|---|---|---|---|---|
+| `cross-spawn` — GHSA-ghv9-86vm-4v8m (injection de commande sous Windows sur les fichiers batch) | critical | `cross-spawn` 7.0.x, outillage | Remonté en 7.1.2 dans la plage déclarée | **PASS** |
+| `next` — GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385 | moderate | `next@15.5.28`, direct | 15.5.29, patch de la branche 15, dans la plage `^15.5.28` déjà déclarée | **PASS** |
+| `minimatch` GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, sous `@typescript-eslint/typescript-estree` | moderate | Outillage ESLint | `@typescript-eslint/*` 8.67.0 → 8.74.0, `minimatch` 11.0.10 | **PASS** |
+
+Contrôles relancés sur cette base : `tsc --noEmit`, `eslint` et la suite
+`lint · typecheck · test · build` de la CI.
 
 ### 1.3 `xlsx` — blocage P0-1 du plan
 
