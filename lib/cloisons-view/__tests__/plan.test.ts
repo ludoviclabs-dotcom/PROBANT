@@ -13,6 +13,7 @@ import { describe, expect, it } from "vitest";
 import type { Finding, SiloView } from "@/lib/canonical-model";
 import { CLOISONS } from "@/lib/canonical-model";
 import { buildDemoDossierSnapshot } from "@/lib/dossier/snapshot-builder";
+import { getDossierAltiverre } from "@/lib/demo/fil-rouge/dossier";
 import { projectSnapshotExposure } from "@/lib/synthesis/exposure";
 import {
   PLAN_LAYOUT,
@@ -189,6 +190,23 @@ describe("plan des cloisons — dossier démo", () => {
     expect(m.indeterminate).toBe(0);
     expect(m.eurSignals).toBe(31);
     expect(severityCounts(all)).toEqual({ bloquant: 1, majeur: 19, mineur: 20, informatif: 2 });
+  });
+});
+
+describe("plan des cloisons — dossier par défaut Altiverre SAS 2026", () => {
+  it("chaque constat compté dans l'en-tête figure dans le plan ; R-IN-002 sous « Journaux & écritures »", async () => {
+    const snapshot = await getDossierAltiverre();
+    const silos = snapshot.dossier.silos;
+    const plan = buildCloisonsPlan(silos, projectSnapshotExposure(snapshot).exposure);
+    // Mesure d'en-tête de la revue : tous les constats des silos du dossier (paquet : 3 règles du FEC + 6 écarts de cycle).
+    const counted = silos.reduce((n, s) => n + s.findings.length, 0);
+    expect(counted).toBe(9);
+    expect(plan.findingCount).toBe(counted);
+    const journaux = plan.groups.find((g) => g.cloisonId === "journaux");
+    expect(journaux?.label).toBe("Journaux & écritures");
+    expect(journaux?.cells.map((c) => c.siloId)).toEqual(["journaux"]);
+    const silo = silos.find((s) => s.siloId === "journaux");
+    expect(silo?.findings.map((f) => f.ruleId)).toEqual(["R-IN-002"]);
   });
 });
 

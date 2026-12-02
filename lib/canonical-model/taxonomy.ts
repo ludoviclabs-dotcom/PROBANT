@@ -307,6 +307,17 @@ export const SILOS: Silo[] = [
     description:
       "Confrontation détail des charges/produits exceptionnels ↔ comptabilité (67/77).",
   },
+  // --- Journaux & écritures ---
+  {
+    // Silo des règles du FEC qui ne portent sur aucun poste (écritures atypiques, indicateurs comme R-IN-002).
+    // Sans lui, leurs constats étaient comptés dans la revue par cloison mais absents du plan. Aucun préfixe de
+    // compte : il ne capte jamais un compte à la place d'un silo d'état.
+    id: "journaux",
+    label: "Journaux & écritures",
+    cloison: "journaux",
+    comptes: [],
+    description: "Contrôles du fichier des écritures qui ne portent sur aucun poste : écritures atypiques, indicateurs.",
+  },
 ];
 
 export function siloById(id: string): Silo | undefined {
