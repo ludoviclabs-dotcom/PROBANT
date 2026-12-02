@@ -9,7 +9,7 @@
  * calcul métier ici. La racine `data-ambiance` et les polices sont posées par la page (`InstrumentPage`).
  */
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import {
   buildReviewStepper,
   type TaxCockpitDatasets,
@@ -40,11 +40,14 @@ export function TaxCockpitWorkspace({
   initialScope,
   initialOutcome,
   evidenceSource,
+  afterCalculation,
 }: {
   bundles: Readonly<Record<TaxCockpitScope, TaxCockpitDatasets>>;
   initialScope: TaxCockpitScope;
   initialOutcome: string;
   evidenceSource?: TaxCockpitSource;
+  /** Lecture rendue par la page après le calcul (écart d'impôt expliqué du dossier), sans calcul côté client. */
+  afterCalculation?: ReactNode;
 }) {
   const all = bundles.all;
   const [scope, setScope] = useState<CalculationScope>(
@@ -107,6 +110,8 @@ export function TaxCockpitWorkspace({
       <TaxVerdict datasets={all} onTreatNextAction={evidenceSource ? treatNextAction : undefined} />
 
       <TaxCalculation bundles={bundles} scope={scope} onScopeChange={changeScope} />
+
+      {afterCalculation}
 
       <TaxExposure
         datasets={all}

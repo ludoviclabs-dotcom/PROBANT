@@ -48,7 +48,7 @@ const ENTITY_NAME = "DEMO SA";
 const FISCAL_YEAR = 2026;
 const CREATED_BY = "demo-fixture";
 const SOURCE_HASH = "e".repeat(64);
-const PLANNER_VERSION = "tax-control-planner-1.0.0";
+export const PLANNER_VERSION = "tax-control-planner-1.0.0";
 
 function euros(amount: number): number {
   return Math.round(amount * 100);
@@ -305,16 +305,33 @@ function demoCfeNotice(): CfeNotice {
   return Object.freeze({ ...body, id: "cfe-notice-demo", noticeHash: stableHash(body) });
 }
 
+/** Périmètre d'un dossier fiscal : organisation, dossier, entité. */
+export interface TaxDossierScope {
+  readonly organizationId: string;
+  readonly dossierId: string;
+  readonly entityId: string;
+}
+
 function plannerDocument(options: {
   readonly documentType: string;
   readonly snapshotId: string;
   readonly period: TaxPeriod;
   readonly usableFieldCodes?: readonly string[];
 }): TaxControlInputDocument {
+  return plannerDocumentFor({ organizationId: ORG, dossierId: DOSSIER, entityId: ENTITY }, options);
+}
+
+/** Pièce déclarée au planificateur TAX-04 pour un dossier donné. */
+export function plannerDocumentFor(scope: TaxDossierScope, options: {
+  readonly documentType: string;
+  readonly snapshotId: string;
+  readonly period: TaxPeriod;
+  readonly usableFieldCodes?: readonly string[];
+}): TaxControlInputDocument {
   return {
-    organizationId: ORG,
-    dossierId: DOSSIER,
-    entityId: ENTITY,
+    organizationId: scope.organizationId,
+    dossierId: scope.dossierId,
+    entityId: scope.entityId,
     documentId: `document-${options.documentType}`,
     snapshotId: options.snapshotId,
     documentType: options.documentType,
@@ -581,6 +598,52 @@ export function buildDemoTaxCockpitSource(options: DemoTaxCockpitOptions = {}): 
     matrices.push(buildTaxCapabilityMatrix(context, TAX_CONTROL_DEFINITIONS));
   }
 
+  const executionIds = [
+    ...(corporateTax ? ["execution-is-demo"] : []),
+    ...(vat ? ["execution-vat-demo"] : []),
+    ...(cfe ? ["execution-cfe-demo"] : []),
+  ];
+
+  return assembleTaxCockpitSource({
+    scope: { organizationId: ORG, dossierId: DOSSIER, entityId: ENTITY },
+    entityName: ENTITY_NAME,
+    fiscalYear: FISCAL_YEAR,
+    generatedAt: DEMO_TAX_CREATED_AT,
+    synthesisId: "fiscal-synthesis-demo",
+    profile,
+    periods,
+    documents,
+    availableDocuments,
+    matrices,
+    corporateTax,
+    vat,
+    cfe,
+    executionIds,
+  });
+}
+
+/**
+ * Assemble la source du cockpit à partir des résultats des moteurs : synthèse fiscale (comptes de sorties,
+ * statut de tête, couverture, limites), sans aucun montant écrit à la main. Partagé par le dossier fiscal
+ * synthétique (DEMO SA) et par le dossier Altiverre SAS 2026.
+ */
+export function assembleTaxCockpitSource(input: {
+  readonly scope: TaxDossierScope;
+  readonly entityName: string;
+  readonly fiscalYear: number;
+  readonly generatedAt: string;
+  readonly synthesisId: string;
+  readonly profile: TaxProfile;
+  readonly periods: TaxPeriod[];
+  readonly documents: TaxDocumentSnapshot[];
+  readonly availableDocuments: TaxCockpitDocumentRef[];
+  readonly matrices: TaxCapabilityMatrix[];
+  readonly corporateTax: CorporateTaxComputationResult | null;
+  readonly vat: VatReconciliationResult | null;
+  readonly cfe: CfeReconciliationResult | null;
+  readonly executionIds: readonly string[];
+}): TaxCockpitSource {
+  const { scope, profile, periods, documents, availableDocuments, matrices, corporateTax, vat, cfe } = input;
   // -- Synthèse fiscale ------------------------------------------------------
   const outcomes: TaxControlOutcome[] = [];
   if (corporateTax) outcomes.push(corporateTax.snapshot.outcome);
@@ -617,22 +680,16 @@ export function buildDemoTaxCockpitSource(options: DemoTaxCockpitOptions = {}): 
     corporateTax?.snapshot.adjustmentLines.filter((line) => line.status === "candidate").length ??
     0;
 
-  const executionIds = [
-    ...(corporateTax ? ["execution-is-demo"] : []),
-    ...(vat ? ["execution-vat-demo"] : []),
-    ...(cfe ? ["execution-cfe-demo"] : []),
-  ];
-
   const synthesis = createFiscalSynthesisSnapshot({
-    id: "fiscal-synthesis-demo",
-    organizationId: ORG,
-    dossierId: DOSSIER,
-    entityId: ENTITY,
+    id: input.synthesisId,
+    organizationId: scope.organizationId,
+    dossierId: scope.dossierId,
+    entityId: scope.entityId,
     snapshotVersion: "1",
-    fiscalYear: FISCAL_YEAR,
+    fiscalYear: input.fiscalYear,
     formVintage: 2026,
     periodIds: periods.map((period) => period.id),
-    executionIds,
+    executionIds: [...input.executionIds],
     computationSnapshotIds: corporateTax ? [corporateTax.snapshot.id] : [],
     outcomeCounts,
     coverage,
@@ -641,16 +698,16 @@ export function buildDemoTaxCockpitSource(options: DemoTaxCockpitOptions = {}): 
     headlineStatus,
     headlinePolicyVersion: "tax-headline-presentation-order-1",
     trace: [],
-    generatedAt: DEMO_TAX_CREATED_AT,
+    generatedAt: input.generatedAt,
   });
 
   return {
-    organizationId: ORG,
-    dossierId: DOSSIER,
-    entityId: ENTITY,
-    entityName: ENTITY_NAME,
-    fiscalYear: FISCAL_YEAR,
-    generatedAt: DEMO_TAX_CREATED_AT,
+    organizationId: scope.organizationId,
+    dossierId: scope.dossierId,
+    entityId: scope.entityId,
+    entityName: input.entityName,
+    fiscalYear: input.fiscalYear,
+    generatedAt: input.generatedAt,
     profile,
     documentSnapshots: documents,
     synthesis,

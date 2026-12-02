@@ -1635,3 +1635,73 @@
     float: right;
   }
 }
+
+/* ── Écart d'impôt expliqué (dossier Altiverre SAS 2026) ─────────────────── */
+
+.ecart {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ecartLead {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--pb-ink-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* Pas de largeur minimale : à 390 px, libellés et références passent à la ligne, le montant reste entier et visible. */
+.ecartTable td:last-child {
+  white-space: nowrap;
+}
+
+.ecartCaption {
+  padding: 0 0 8px;
+  text-align: left;
+  color: var(--pb-ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* L'écart porte la lecture : trait plein au-dessus, chiffre en gras. Le reste non expliqué clôt le registre. */
+.ecartTable tbody tr[data-nature="ecart"] th,
+.ecartTable tbody tr[data-nature="ecart"] td {
+  border-top: 1px solid var(--pb-rule-strong);
+  font-weight: 600;
+  color: var(--pb-ink);
+}
+
+.ecartTable tbody tr[data-nature="explication"] th {
+  padding-left: 16px;
+  color: var(--pb-ink-2);
+}
+
+.ecartTable tbody tr[data-nature="reste"] th,
+.ecartTable tbody tr[data-nature="reste"] td {
+  border-bottom: 1px solid var(--pb-rule-strong);
+}
+
+.ecartDetails summary {
+  cursor: pointer;
+  color: var(--pb-ink-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.ecartDetails summary:focus-visible {
+  outline: 2px solid var(--pb-signal);
+  outline-offset: 2px;
+}
+
+.ecartDetails[open] summary {
+  margin-bottom: 8px;
+}
+
+.ecartMethod {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
