@@ -129,4 +129,6 @@ export const WORKFLOW_ROUTES = [
   { href: "/dashboard/dossier", label: "Dossier & preuve", icon: "file" },
   { href: "/dashboard/tests", label: "Tests complémentaires", icon: "tests" },
   { href: "/dashboard/referentiel", label: "Seuils & référentiel", icon: "scale" },
+  // En dernier : les écrans existants gardent leur numéro.
+  { href: "/dashboard/parcours", label: "Parcours d'audit", icon: "route", description: "Altiverre SAS 2026 · des comptes présentés aux comptes audités" },
 ] as const;

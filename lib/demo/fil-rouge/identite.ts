@@ -27,3 +27,15 @@ export const ALTIVERRE_CHOICE = {
     "Dossier par défaut, société fictive. Le FEC de l'exercice 2026 (comptes présentés) passe par le pipeline d'import réel, puis les huit cycles sont rapprochés depuis leurs pièces ; l'impôt sur les sociétés est recalculé par le moteur réel sur la liasse.",
   risquesDominants: ["Stocks (inventaire)", "Amortissements", "Trésorerie", "TVA collectée", "Écart d'impôt expliqué"],
 } as const;
+
+/** Cycle du dossier fil rouge → cycle du catalogue de dépôt. */
+export const CYCLE_DU_CATALOGUE: Record<"clients" | "fournisseurs" | "stocks" | "immobilisations" | "tresorerie" | "paie" | "capitaux" | "fiscal", string> = {
+  clients: "clients",
+  fournisseurs: "fournisseurs",
+  stocks: "stocks",
+  immobilisations: "immobilisations",
+  tresorerie: "tresorerie",
+  paie: "paie",
+  capitaux: "capitaux-propres",
+  fiscal: "impots-taxes",
+};

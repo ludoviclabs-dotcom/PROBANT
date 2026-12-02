@@ -17,6 +17,7 @@ valorisé dans FinVal Studio à partir du paquet de comptes audités.
 | `paquet.ts` | Paquet de comptes audités, avec les résultats des moteurs et une empreinte SHA-256 |
 | `identite.ts` | Identité du dossier par défaut (contexte, route, fiche du sélecteur), importable côté navigateur |
 | `dossier.ts` | Dossier par défaut de l'application, construit côté serveur par le pipeline d'un import réel |
+| `parcours.ts` | Parcours démonstratif d'audit en quatre étapes (`/dashboard/parcours`), projeté du paquet sans chiffre écrit |
 
 ## Dossier par défaut de l'application
 

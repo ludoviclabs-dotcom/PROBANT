@@ -1,0 +1,320 @@
+/* Parcours d'audit Altiverre — lignes continues sur les jetons de la charte « instruments », aucune couleur nouvelle. */
+
+.parcours {
+  min-width: 0;
+}
+
+.provenance {
+  max-width: 80ch;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px dashed var(--pb-rule-strong);
+  border-bottom: 1px dashed var(--pb-rule-strong);
+  color: var(--pb-ink-2);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.empreinte {
+  color: var(--pb-ink);
+}
+
+/* Étapes : une ligne continue, numérotée, qui renvoie aux sections. */
+.etapes ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--pb-rule-strong);
+}
+
+.etape {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--pb-rule);
+  color: var(--pb-ink);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.etape:hover span:last-child {
+  text-decoration: underline;
+}
+
+.etape:focus-visible,
+.lien:focus-visible,
+.registre:focus-visible,
+.groupe summary:focus-visible {
+  outline: 2px solid var(--pb-signal);
+  outline-offset: 2px;
+}
+
+.etapeIndex,
+.pointId {
+  font-family: var(--pb-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--pb-ink-3);
+}
+
+.pointId {
+  color: var(--pb-ink);
+  font-weight: 600;
+}
+
+.section {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.texte {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--pb-ink-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.registre {
+  min-width: 0;
+}
+
+.caption {
+  padding: 0 0 8px;
+  text-align: left;
+  color: var(--pb-ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.total th,
+.total td {
+  border-top: 1px solid var(--pb-rule-strong);
+  font-weight: 600;
+  color: var(--pb-ink);
+}
+
+/* Montants : jamais coupés, toujours visibles à 390 px (les libellés passent à la ligne). */
+.registre td {
+  white-space: nowrap;
+}
+
+.observations,
+.renvois,
+.liste {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--pb-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.renvois li,
+.renvoiSeul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+  margin: 0;
+}
+
+.lien {
+  color: var(--pb-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nuance {
+  color: var(--pb-ink-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+p.nuance {
+  max-width: 80ch;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--pb-rule-strong);
+}
+
+/* Points A1 à A17 : une ligne par point, sans carte. */
+.points,
+.groupes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--pb-rule-strong);
+}
+
+.point {
+  display: grid;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--pb-rule);
+  scroll-margin-top: 96px;
+}
+
+.pointTete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--pb-ink);
+}
+
+.pointEffet {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--pb-ink);
+}
+
+.point[data-nature="jugement"] .pointId {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.provenanceLigne,
+.pieces {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Écritures : un groupe par point, déplié à la demande. */
+.groupe {
+  border-bottom: 1px solid var(--pb-rule);
+}
+
+.groupe summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+
+.groupeTete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.groupe details[open] {
+  padding-bottom: 12px;
+}
+
+.groupe details[open] .registre + .registre {
+  margin-top: 12px;
+}
+
+.alerte {
+  color: var(--pb-ink);
+  font-weight: 600;
+}
+
+.deuxColonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px 40px;
+  margin-top: 12px;
+}
+
+.sousTitre {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--pb-ink);
+}
+
+.seuils {
+  display: grid;
+  margin: 0 0 8px;
+  border-top: 1px solid var(--pb-rule-strong);
+}
+
+.seuils > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--pb-rule);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.seuils dt {
+  color: var(--pb-ink-2);
+}
+
+.seuils dd {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--pb-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etape,
+  .lien {
+    transition: none;
+  }
+}
+
+/* Comparaison présenté / audité : empilée sous 600 px, les trois montants restent visibles sans défilement. */
+@media (max-width: 600px) {
+  .empile thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .empile tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--pb-rule);
+  }
+
+  .empile tbody th {
+    grid-column: 1 / -1;
+    padding: 0;
+    border: 0;
+  }
+
+  .empile tbody td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    font-size: 13px;
+  }
+
+  .empile tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--pb-font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pb-ink-3);
+  }
+}
