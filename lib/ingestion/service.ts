@@ -2,20 +2,12 @@ import { randomUUID } from "node:crypto";
 import { parseFec } from "@/lib/fec/parser";
 import { parseFecStream } from "@/lib/fec/stream-parser";
 import { FecStreamError } from "@/lib/fec/stream-parser";
-import {
-  HARD_LAW_RULES,
-  INTERNAL_RULES,
-  METHODOLOGY_RULES,
-  hasBlockingIngestionFinding,
-  runRules,
-  splitAdmissibilite,
-} from "@/lib/rules-engine";
 import { sha256Stream } from "@/lib/evidence/hash";
-import { readIngestionLimits } from "@/lib/ingestion/limits";
+import { fecLimitsOrSessionDefaults } from "@/lib/ingestion/limits";
 import type { FecEntry } from "@/lib/canonical-model";
 import type { ParsedFec } from "@/lib/fec/parser";
 import { REFERENTIEL_VERSION } from "@/lib/referentiel/edition";
-import { buildSnapshotFromFecDepot } from "@/lib/dossier";
+import { FEC_SNAPSHOT_ENTRY_SAMPLE, buildFecDepotSnapshot, runFecDepotRules } from "./fec-analysis";
 import {
   PostgresDossierRepository,
   saveLedgerEntries,
@@ -47,22 +39,8 @@ function id(prefix: string): string {
   return `${prefix}_${randomUUID()}`;
 }
 
-const SESSION_FEC_LIMITS = {
-  maxUploadBytes: 16 * 1024 * 1024,
-  // Admission is capped at 25 MiB; the line ceiling must not reject an ordinary 50k+ FEC.
-  maxFecLines: 2_000_000,
-  maxLineBytes: 256 * 1024,
-  maxFieldBytes: 64 * 1024,
-  maxParseDurationMs: 60_000,
-  maxConcurrentJobsPerOrg: 2,
-};
-
 function fecLimitsForService() {
-  try {
-    return readIngestionLimits();
-  } catch {
-    return SESSION_FEC_LIMITS;
-  }
+  return fecLimitsOrSessionDefaults();
 }
 
 async function readStreamText(stream: ReadableStream<Uint8Array>): Promise<string> {
@@ -210,52 +188,21 @@ export async function processFecIngestion(job: IngestionJob) {
     progress: 60,
     lineCount: parsedForRules.entries.length,
   });
-  const sirenMatch = job.fileName.match(/^(\d{9})FEC/iu);
-  const siren = sirenMatch ? sirenMatch[1] : null;
   await repository.update(job.id, { status: "running_controls", progress: 75 });
-  const ruleContext = {
+  const rules = runFecDepotRules({
     parsed: parsedForRules,
-    entries: parsedForRules.entries,
-    nomFichier: job.fileName,
-    siren,
+    fileName: job.fileName,
     referentielVersion: REFERENTIEL_VERSION,
-  };
-  const ingestionRules = HARD_LAW_RULES.filter(
-    (rule) => rule.controlStage === "ingestion_admissibility",
-  );
-  const reviewRules = [
-    ...HARD_LAW_RULES.filter(
-      (rule) => rule.controlStage !== "ingestion_admissibility",
-    ),
-    ...METHODOLOGY_RULES,
-    ...INTERNAL_RULES,
-  ];
-  const ingestionFindings = runRules(ruleContext, ingestionRules);
-  const rejected = hasBlockingIngestionFinding(ingestionFindings);
-  const reviewFindings = rejected ? [] : runRules(ruleContext, reviewRules);
-  const findings = [...ingestionFindings, ...reviewFindings];
-  const { admissibilite, analyse } = splitAdmissibilite(findings);
+  });
+  const { siren, admissibilite, analyse } = rules;
   await repository.update(job.id, { status: "building_snapshot", progress: 90 });
-  const builtSnapshot = buildSnapshotFromFecDepot({
-    dossierId: job.dossierId,
-    nomFichier: job.fileName,
+  const builtSnapshot = buildFecDepotSnapshot({
+    parsed: parsedForRules,
+    rules,
+    fileName: job.fileName,
     fingerprint,
-    siren,
+    dossierId: job.dossierId,
     referentielVersion: REFERENTIEL_VERSION,
-    admissibilite,
-    analyse,
-    entries: parsedForRules.entries.slice(0, 1000),
-    entriesTruncated: parsedForRules.entries.length > 1000,
-    totalEntryCount: parsedForRules.entries.length,
-    controlsEligible:
-      HARD_LAW_RULES.length +
-      METHODOLOGY_RULES.length +
-      INTERNAL_RULES.length,
-    controlsExecuted:
-      ingestionRules.length + (rejected ? 0 : reviewRules.length),
-    controlsConcluded:
-      ingestionRules.length + (rejected ? 0 : reviewRules.length),
-    controlsNotConcluded: 0,
   });
   const snapshot = {
     ...builtSnapshot,
@@ -312,8 +259,8 @@ export async function processFecIngestion(job: IngestionJob) {
       admissibilite,
       analyse,
       parseErrors: parsedForRules.parseErrors,
-      entries: parsedForRules.entries.slice(0, 1000),
-      entriesTruncated: parsedForRules.entries.length > 1000,
+      entries: parsedForRules.entries.slice(0, FEC_SNAPSHOT_ENTRY_SAMPLE),
+      entriesTruncated: parsedForRules.entries.length > FEC_SNAPSHOT_ENTRY_SAMPLE,
     },
   };
 }
