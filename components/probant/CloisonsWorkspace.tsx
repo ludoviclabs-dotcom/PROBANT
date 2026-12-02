@@ -14,6 +14,8 @@ import { FAMILY_ORDER, FAMILY_TEXT, SEVERITIES, plural } from "@/lib/synthese-vi
 import type { ExposureDimension } from "@/lib/synthesis/types";
 import { decrireReferentiel } from "@/lib/referentiel/edition";
 import { libelleSiren } from "@/lib/dossier/siren";
+import { useOptionalActiveDossier } from "@/lib/dossier/client";
+import { RAW_MATERIALITY_INDICATOR_RULE, materialityDistinction } from "@/lib/audit/materiality-indicator";
 import {
   STATUT_WORD,
   buildCloisonsPlan,
@@ -325,6 +327,11 @@ function RailPanel({
 
   const segments = confSegments(finding.fauxPositifRisk);
   const contextCaption = `${finding.mesure.libelle ? finding.mesure.libelle.charAt(0).toUpperCase() + finding.mesure.libelle.slice(1) : "Mesure"} · réf. ${finding.source.ref}`;
+  // R-IN-002 affiche une matérialité indicative : la lecture rappelle les seuils d'audit du dossier, distincts.
+  const dossier = useOptionalActiveDossier();
+  const indicatorNotice = finding.ruleId === RAW_MATERIALITY_INDICATOR_RULE
+    ? materialityDistinction(dossier?.snapshot.calculationContext.materialityBasis).text
+    : null;
 
   const decisionButton = (d: UserDecision, label: string) => (
     <button type="button" className={p.btnSecondary} aria-pressed={decision === d} onClick={() => onDecision(finding.id, d)}>
@@ -364,6 +371,11 @@ function RailPanel({
         {mode === "analyse" ? (
           <div>
             <p className={c.constat}>{finding.constat}</p>
+            {indicatorNotice && (
+              <p role="note" className={c.caption} data-indicator={RAW_MATERIALITY_INDICATOR_RULE}>
+                {indicatorNotice}
+              </p>
+            )}
             <dl className={c.figures}>
               <div>
                 <dt>Constaté</dt>
