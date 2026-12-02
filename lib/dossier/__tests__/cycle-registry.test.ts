@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildDemoDossierSnapshot } from "../snapshot-builder";
+import { getDossierAltiverre } from "@/lib/demo/fil-rouge/dossier";
 import { CYCLE_REGISTRY, priorityCycle, projectCycleRows, projectSourceState, sortCycleRows } from "../cycle-registry";
 import { CL_CYCLES, CL_ENGINE_PROCEDURES } from "@/lib/workpapers/closing-contract";
 import { CAPABILITY_REGISTRY } from "@/lib/capabilities/registry";
@@ -33,6 +34,21 @@ describe("registre des cycles — projection C02 des manifestes existants", () =
     expect(sources.synthetic).toBe(false);
     expect(sources.fecFingerprint).toBe(snapshot.dossier.fecFingerprint);
     expect(sources.workpapers.planned).toBe(0);
+  });
+  it("dossier par défaut Altiverre : les cycles nomment ses constats et lisent ses rapprochements, jamais ceux de DEMO SA", async () => {
+    const snapshot = await getDossierAltiverre();
+    const rows = projectCycleRows(snapshot);
+    const withFindings = rows.filter(r => r.status === "findings");
+    expect(withFindings.length).toBeGreaterThan(0);
+    for (const row of withFindings) expect(row.statusDetail).toMatch(/constat\(s\) Altiverre SAS · revue par cloison$/u);
+    expect(rows.some(r => r.statusDetail?.includes("DEMO SA"))).toBe(false);
+    // Les rapprochements d'écart (stocks, immobilisations, trésorerie, TVA) sont lus dans leur cycle, un par un.
+    const counted = rows.reduce((n, r) => n + (r.gaps.findings ? Object.values(r.gaps.findings).reduce((a, b) => a + b, 0) : 0), 0);
+    const matched = snapshot.findings.filter(f => CYCLE_REGISTRY.some(e => e.silos.includes(f.siloId))).length;
+    expect(counted).toBe(matched);
+    for (const id of ["stocks", "immobilisations", "tresorerie", "fiscal"]) {
+      expect(rows.find(r => r.entry.id === id)?.gaps.findings, id).not.toBeNull();
+    }
   });
   it("un constat bloquant fermé par la chaîne de revue ne compte plus comme ouvert (même règle que le moteur)", () => {
     const snapshot = buildDemoDossierSnapshot();

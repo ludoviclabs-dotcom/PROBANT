@@ -1,6 +1,10 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { pinDemoSa } from "./dossier-demo-sa";
+
+// Attendus posés sur le jeu DEMO SA : Altiverre est le dossier par défaut, la recette nomme son dossier.
+test.beforeEach(async ({ page }) => pinDemoSa(page));
 
 /**
  * C05 (second passage) — projection des effets partagée entre Synthèse, revue par cloison et

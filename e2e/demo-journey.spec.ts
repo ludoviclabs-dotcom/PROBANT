@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { pinDemoSa } from "./dossier-demo-sa";
+
+// Parcours écrit sur DEMO SA : Altiverre est le dossier par défaut, le parcours nomme son dossier.
+test.beforeEach(async ({ page }) => pinDemoSa(page));
 
 /**
  * Parcours 1 — DEMO.

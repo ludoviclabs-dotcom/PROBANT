@@ -19,8 +19,11 @@ import type { ModeleFilRouge } from "./model";
 const ORG = "demo-fil-rouge";
 const DOSSIER = "altiverre-2026";
 const ENTITE = "altiverre-sas";
+/** Périmètre fiscal du dossier, partagé avec le cockpit Fiscalité (`lib/tax/demo/altiverre.ts`). */
+export const PERIMETRE_IMPOT = { organizationId: ORG, dossierId: DOSSIER, entityId: ENTITE } as const;
 /** Date de production fictive de la liasse : horloge figée, résultat reproductible. */
-const HORODATAGE = "2027-03-31T09:00:00.000Z";
+export const HORODATAGE_LIASSE = "2027-03-31T09:00:00.000Z";
+const HORODATAGE = HORODATAGE_LIASSE;
 const AUTEUR = "dossier-fil-rouge";
 const EMPREINTE_SOURCE = "a".repeat(64);
 
@@ -51,8 +54,12 @@ function formulaire(id: string, formNumber: string, documentType: string, cases:
   });
 }
 
-/** Exécute le moteur d'IS sur l'exercice 2026, présenté ou audité. */
-export function controleImpot(m: ModeleFilRouge, cle: "2026_presente" | "2026_audite") {
+/**
+ * Exécution complète du moteur d'IS sur l'exercice 2026, présenté ou audité : profil, période, liasse et
+ * résultat du moteur. Le cockpit Fiscalité consomme ce résultat tel quel ; `controleImpot` en tire le résumé
+ * figé dans le paquet.
+ */
+export function executerImpot(m: ModeleFilRouge, cle: "2026_presente" | "2026_audite") {
   const { cr, fiscal } = m[cle];
   const reintegrations = fiscal.is_charge + fiscal.reint_participation + fiscal.reint_fixes;
   const avantDeficits = cr.rn + reintegrations - fiscal.deduc_participation;
@@ -64,30 +71,38 @@ export function controleImpot(m: ModeleFilRouge, cle: "2026_presente" | "2026_au
   const declaration = formulaire("declaration-2065", "2065-SD", "declaration_2065", {
     "C.RESULTAT_TAUX_NORMAL": avantDeficits, "C.RESULTAT_TAUX_REDUIT": 0, "C.RESULTAT_FISCAL_BENEFICE": avantDeficits,
   });
-  const { snapshot, reconciliationLines } = computeCorporateTax({
+  const profile = createTaxProfile({
+    id: "profil-fiscal", organizationId: ORG, dossierId: DOSSIER, entityId: ENTITE, version: "1",
+    jurisdiction: "FR", status: "confirmed", corporateIncomeTaxRegime: "standard", vatRegime: "real_normal",
+    accountingPeriod: { startDate: "2026-01-01", endDate: "2026-12-31" },
+    corporateIncomeTaxGroupStatus: "none", vatGroupStatus: "none",
+    turnoverAmountCents: centimes(cr.ca),
+    capitalPaidStatus: "fully_paid", ownershipStatus: "unknown", qualifyingIndividualOwnershipBasisPoints: null,
+    vatLiabilityRatioStatus: "unknown", vatLiabilityRatioBasisPoints: null,
+    establishments: [], parameters: [],
+    confirmedBy: AUTEUR, confirmedAt: HORODATAGE, createdAt: HORODATAGE,
+  });
+  const period = createTaxPeriod({
+    id: "periode-is-2026", organizationId: ORG, dossierId: DOSSIER, entityId: ENTITE,
+    taxType: "corporate_income_tax", startDate: "2026-01-01", endDate: "2026-12-31",
+    fiscalYear: 2026, formVintage: 2026, frequency: "annual", accountingPeriodId: "exercice-2026",
+    status: "filed", version: "1", sourceRefs: ["liasse-2026"], createdAt: HORODATAGE,
+  });
+  const result = computeCorporateTax({
     organizationId: ORG, dossierId: DOSSIER, entityId: ENTITE,
     executionId: `is-${cle}`, snapshotId: `is-${cle}`,
-    profile: createTaxProfile({
-      id: "profil-fiscal", organizationId: ORG, dossierId: DOSSIER, entityId: ENTITE, version: "1",
-      jurisdiction: "FR", status: "confirmed", corporateIncomeTaxRegime: "standard", vatRegime: "real_normal",
-      accountingPeriod: { startDate: "2026-01-01", endDate: "2026-12-31" },
-      corporateIncomeTaxGroupStatus: "none", vatGroupStatus: "none",
-      turnoverAmountCents: centimes(cr.ca),
-      capitalPaidStatus: "fully_paid", ownershipStatus: "unknown", qualifyingIndividualOwnershipBasisPoints: null,
-      vatLiabilityRatioStatus: "unknown", vatLiabilityRatioBasisPoints: null,
-      establishments: [], parameters: [],
-      confirmedBy: AUTEUR, confirmedAt: HORODATAGE, createdAt: HORODATAGE,
-    }),
-    period: createTaxPeriod({
-      id: "periode-is-2026", organizationId: ORG, dossierId: DOSSIER, entityId: ENTITE,
-      taxType: "corporate_income_tax", startDate: "2026-01-01", endDate: "2026-12-31",
-      fiscalYear: 2026, formVintage: 2026, frequency: "annual", accountingPeriodId: "exercice-2026",
-      status: "filed", version: "1", sourceRefs: ["liasse-2026"], createdAt: HORODATAGE,
-    }),
+    profile, period,
     documentSnapshots: [liasse, declaration],
     accountedPositions: { chargeCents: centimes(fiscal.is_charge), liabilityCents: null, snapshotId: "comptes-2026", contentHash: EMPREINTE_SOURCE },
     createdAt: HORODATAGE, createdBy: AUTEUR,
   });
+  return { profile, period, documents: [liasse, declaration], result };
+}
+
+/** Exécute le moteur d'IS sur l'exercice 2026, présenté ou audité. */
+export function controleImpot(m: ModeleFilRouge, cle: "2026_presente" | "2026_audite") {
+  const { fiscal } = m[cle];
+  const { snapshot, reconciliationLines } = executerImpot(m, cle).result;
   if (snapshot.status !== "computed" || snapshot.liquidatedTaxCents === null) throw new Error(`Moteur d'IS bloqué : ${snapshot.outcome}`);
   const ligneCharge = reconciliationLines.find((l) => l.lineKey === "accounted_tax_charge");
   if (!ligneCharge) throw new Error("Le moteur n'a pas comparé la charge d'impôt comptabilisée");

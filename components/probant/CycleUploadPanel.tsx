@@ -63,7 +63,9 @@ function CycleUploadPanelInner() {
     if (!previousDemo.current) setDocs({});
     previousDemo.current = snapshot.dossier.demoMode;
     const saved = snapshot.uploadExecutions?.find((run) => run.state === "active" && run.cycleId === cycleId) ?? snapshot.uploadExecutions?.find((run) => run.state === "active");
-    if (saved && !entity && !startDate && !closingDate) {
+    // Un dossier de démonstration (Altiverre) porte ses propres comparaisons : un dépôt ouvre un nouveau dossier,
+    // dont l'entité, la période et la confirmation sont à saisir, jamais reprises de la démonstration.
+    if (saved && !snapshot.dossier.demoMode && !entity && !startDate && !closingDate) {
       setEntity(saved.qualification.entity);
       setStartDate(saved.qualification.period?.startDate ?? "");
       setClosingDate(saved.qualification.period?.closingDate ?? "");

@@ -6,7 +6,7 @@ import { SectionHead } from "@/components/charte/InstrumentPage";
 import p from "@/components/charte/page.module.css";
 import { SeverityMark } from "@/components/charte/SeverityMark";
 import { DossierContextLink as Link } from "@/components/probant/DossierContextLink";
-import { SCENARIOS } from "@/lib/demo/scenarios";
+import { DOSSIER_CHOICES } from "@/lib/demo/choices";
 import { useActiveDossier } from "@/lib/dossier/client";
 import { fetchWithCsrf } from "@/lib/auth/csrf-client";
 import type {
@@ -252,9 +252,9 @@ function DepotViewInner() {
     {
       id: "simulation",
       label: "Simulation",
-      desc: `${SCENARIOS.length} scénarios disponibles`,
+      desc: `${DOSSIER_CHOICES.length} dossiers disponibles`,
       hidden: status !== "idle",
-      content: <SimulationPanel scenarios={SCENARIOS} />,
+      content: <SimulationPanel choices={DOSSIER_CHOICES} />,
     },
     {
       id: "cycle",

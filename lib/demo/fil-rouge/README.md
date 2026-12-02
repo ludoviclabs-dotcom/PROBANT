@@ -15,6 +15,25 @@ valorisé dans FinVal Studio à partir du paquet de comptes audités.
 | `impot.ts` | Liasse 2058-A et 2065 passées dans le moteur d'impôt sur les sociétés réel, écart expliqué |
 | `moteurs.ts` | Exécution des moteurs réels : règles du FEC, rapprochements, seuils, impôt |
 | `paquet.ts` | Paquet de comptes audités, avec les résultats des moteurs et une empreinte SHA-256 |
+| `identite.ts` | Identité du dossier par défaut (contexte, route, fiche du sélecteur), importable côté navigateur |
+| `dossier.ts` | Dossier par défaut de l'application, construit côté serveur par le pipeline d'un import réel |
+
+## Dossier par défaut de l'application
+
+Altiverre SAS 2026 s'ouvre par défaut (`DEFAULT_DOSSIER_CONTEXT`, `lib/dossier/repositories.ts`). Le snapshot est
+servi par la route statique `/api/demo/dossiers/altiverre-2026` et construit par `dossier.ts` :
+
+1. le FEC des comptes présentés est lu par le lecteur en flux du service d'ingestion (`parseFecStream`, mêmes
+   limites), puis passe par le cœur d'analyse partagé avec ce service (`lib/ingestion/fec-analysis.ts`) :
+   règles d'admissibilité, règles de revue, snapshot ;
+2. chaque cycle entre par le chemin du dépôt de pièces : `buildRapprochementDepuisDepot`, puis
+   `addRapprochementToSnapshot`, avec une qualification confirmée (entité, exercice, date de revue, tolérance nulle) ;
+3. le snapshot est marqué dossier de démonstration en lecture seule ; ses seuils d'audit se lisent sur le chiffre
+   d'affaires présenté (`calculationContext.materialityBasis`).
+
+DEMO SA et les scénarios historiques restent dans le sélecteur (onglet « Simulation » du dépôt) et s'ouvrent par un
+contexte explicite. Le cockpit Fiscalité lit la liasse d'Altiverre (comptes audités) par défaut et affiche l'écart
+d'impôt expliqué ; un lien qui désigne DEMO SA, un scénario ou un dossier de session garde le jeu fiscal synthétique.
 
 ## Régénérer
 
@@ -50,9 +69,12 @@ chantier du moteur, pas de ce dossier.
 
 ## Limites
 
-- Rien n'est branché à l'interface : le dossier de démonstration historique reste le dossier par défaut.
+- Les pièces de cycle entrent dans le rapprochement sous leur forme lue (`DocumentSource`), sans passer par la lecture
+  d'un tableur ; leur empreinte est celle d'une sérialisation CSV stable (`pieceEnCsv`).
 - La règle R-IN-002 du FEC affiche une matérialité indicative calculée sur les débits de bilan ; elle ne remplace pas
-  les seuils du dossier (`seuils` du paquet), que l'interface devra seuls présenter comme seuils d'audit.
+  les seuils du dossier (`seuils` du paquet). L'interface présente seuls ces derniers comme seuils d'audit
+  (`lib/audit/materiality-indicator.ts`, Cartographie des risques, détail du constat R-IN-002).
+- TVA et CFE : aucune déclaration ni aucun avis au dossier ; le cockpit Fiscalité les laisse non disponibles.
 - Le reclassement de la plus-value de cession (point A17) n'est détecté par aucune règle du FEC : c'est un point de
   jugement, documenté dans les points d'audit.
 - Les conventions de participation et de forfait social sont celles de la spécification et restent à faire confirmer.

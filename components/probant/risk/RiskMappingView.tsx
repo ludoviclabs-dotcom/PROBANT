@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type Keyboard
 import type { AuditCycle, CycleFamily } from "@/lib/audit-cycles/types";
 import { CYCLE_FAMILIES, CYCLE_FAMILY_LABEL } from "@/lib/audit-cycles/types";
 import { computeMateriality, type MaterialityThresholds } from "@/lib/audit/materiality";
+import { RAW_MATERIALITY_INDICATOR_RULE } from "@/lib/audit/materiality-indicator";
 import type { Finding } from "@/lib/canonical-model";
 import { useActiveDossierSnapshot } from "@/lib/dossier/client";
 import type { CriticityBand, CycleRiskScore } from "@/lib/risk-mapping";
@@ -157,6 +158,7 @@ export function RiskMappingView({ cycles }: { cycles: AuditCycle[] }) {
   const depositIdByCycleSlug = useMemo(() => new Map(AUDIT_CYCLES.map((c) => [c.config.cycleSlug, c.id])), []);
 
   const findings = useMemo(() => activeSnapshot.findings, [activeSnapshot.findings]);
+  const hasRawIndicator = findings.some((f) => f.ruleId === RAW_MATERIALITY_INDICATOR_RULE);
 
   // Projection des effets PARTAGÉE avec la Synthèse (mêmes constats, mêmes événements de revue,
   // même document source) : la gravité lit les mêmes groupes et les mêmes montants par poste et sens.
@@ -382,7 +384,15 @@ export function RiskMappingView({ cycles }: { cycles: AuditCycle[] }) {
             {materiality && (
               <div>
                 <dt>Seuil ISA 320</dt>
-                <dd>{materiality.significativite.toLocaleString("fr-FR")} €</dd>
+                <dd>
+                  {materiality.significativite.toLocaleString("fr-FR")} €
+                  {hasRawIndicator && (
+                    <span className={p.readoutNote} data-indicator={RAW_MATERIALITY_INDICATOR_RULE}>
+                      {" "}
+                      · seuil d&apos;audit du dossier ; R-IN-002 n&apos;en est qu&apos;un indicateur brut
+                    </span>
+                  )}
+                </dd>
               </div>
             )}
             {coverage && (

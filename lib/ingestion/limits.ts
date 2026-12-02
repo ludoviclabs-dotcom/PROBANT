@@ -20,6 +20,26 @@ export interface IngestionLimits {
   maxConcurrentJobsPerOrg: number;
 }
 
+/** Limites d'une ingestion de session lorsque l'environnement ne les configure pas. */
+export const SESSION_FEC_LIMITS: IngestionLimits = {
+  maxUploadBytes: 16 * 1024 * 1024,
+  // Admission is capped at 25 MiB; the line ceiling must not reject an ordinary 50k+ FEC.
+  maxFecLines: 2_000_000,
+  maxLineBytes: 256 * 1024,
+  maxFieldBytes: 64 * 1024,
+  maxParseDurationMs: 60_000,
+  maxConcurrentJobsPerOrg: 2,
+};
+
+/** Limites configurées, sinon celles d'une ingestion de session. */
+export function fecLimitsOrSessionDefaults(env: Record<string, string | undefined> = process.env): IngestionLimits {
+  try {
+    return readIngestionLimits(env);
+  } catch {
+    return SESSION_FEC_LIMITS;
+  }
+}
+
 export function readIngestionLimits(
   env: Record<string, string | undefined> = process.env,
 ): IngestionLimits {

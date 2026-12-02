@@ -1,4 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
+import { pinDemoSa } from "./dossier-demo-sa";
+
+// Recette de la Synthèse sur DEMO SA : Altiverre est le dossier par défaut.
+test.beforeEach(async ({ page }) => pinDemoSa(page));
 
 /**
  * Synthèse (refonte « grand livre », ambiance instruments) — recette réelle sur le build de production, dossier DEMO SA.
