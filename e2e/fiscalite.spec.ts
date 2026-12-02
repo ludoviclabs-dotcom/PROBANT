@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { pinDemoSa, withDemoSa } from "./dossier-demo-sa";
 
 /**
  * Cockpit fiscalité (TAX-08) — /dashboard/fiscalite.
@@ -16,8 +17,11 @@ import { expect, test } from "@playwright/test";
  */
 
 test.describe("cockpit fiscalité", () => {
+  // Recette du jeu fiscal synthétique DEMO SA (écart de démonstration 24 850 €) : le lien nomme DEMO SA, Altiverre est le défaut.
+  test.beforeEach(async ({ page }) => pinDemoSa(page));
+
   test("les trois actes et la décision sont rendus avec les chiffres des snapshots", async ({ page }, testInfo) => {
-    await page.goto("/dashboard/fiscalite");
+    await page.goto(withDemoSa("/dashboard/fiscalite"));
     await expect(page.getByRole("heading", { name: /^Exercice 2026/u, level: 2 })).toBeVisible();
     await expect(page.getByRole("heading", { name: /Du résultat comptable au résultat fiscal/u, level: 2 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Couverture des contrôles et lignes à traiter", level: 2 })).toBeVisible();
@@ -41,14 +45,14 @@ test.describe("cockpit fiscalité", () => {
   });
 
   test("le filtre d'impôt est synchronisé à l'URL dans les deux sens", async ({ page }) => {
-    await page.goto("/dashboard/fiscalite");
+    await page.goto(withDemoSa("/dashboard/fiscalite"));
     await page.getByRole("button", { name: "TVA", exact: true }).click();
     await expect(page).toHaveURL(/impot=vat/);
     // Périmètre TVA : le panneau d'écarts remplace celui de l'IS.
     await expect(page.getByRole("heading", { name: "Écarts relevés" })).toBeVisible();
 
     // Sens inverse : une URL profonde restaure le filtre.
-    await page.goto("/dashboard/fiscalite?impot=cfe");
+    await page.goto(withDemoSa("/dashboard/fiscalite?impot=cfe"));
     await expect(page.getByRole("button", { name: "CFE", exact: true })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -56,7 +60,7 @@ test.describe("cockpit fiscalité", () => {
   });
 
   test("l'exploration filtre par statut au clavier et ouvre le tiroir de détail", async ({ page }) => {
-    await page.goto("/dashboard/fiscalite?impot=corporate_income_tax");
+    await page.goto(withDemoSa("/dashboard/fiscalite?impot=corporate_income_tax"));
     const incoherence = page.getByRole("button", { name: "Incohérence", exact: true });
     await incoherence.scrollIntoViewIfNeeded();
     await expect(incoherence).toBeVisible();
@@ -81,7 +85,7 @@ test.describe("cockpit fiscalité", () => {
   });
 
   test("aucun bouton sans nom accessible, aucun bouton sans action", async ({ page }) => {
-    await page.goto("/dashboard/fiscalite");
+    await page.goto(withDemoSa("/dashboard/fiscalite"));
     // Attendre l'hydratation : le comptage n'attend pas, contrairement aux expect.
     await expect(page.getByRole("button", { name: "TVA", exact: true })).toBeVisible();
     const buttons = page.getByRole("button");

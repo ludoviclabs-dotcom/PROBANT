@@ -32,7 +32,8 @@ test.describe("TAX-10 — release gate E2E synthétique", () => {
     await expect(page).toHaveURL((url) =>
       url.pathname === "/dashboard/depot"
       && url.searchParams.get("context") === "1"
-      && url.searchParams.get("dossierId") === "demo-sa-2024");
+      // Dossier actif par défaut : Altiverre SAS 2026.
+      && url.searchParams.get("dossierId") === "demo-altiverre-2026");
     await expect(depotHeading).toBeVisible();
     await expect(page.getByText("Lecture du dossier sélectionné…")).toHaveCount(0);
 

@@ -1,6 +1,10 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { pinDemoSa } from "./dossier-demo-sa";
+
+// Recette écrite sur DEMO SA (population d'écritures manquante, constats historiques) : Altiverre est le défaut.
+test.beforeEach(async ({ page }) => pinDemoSa(page));
 
 /**
  * C03 — assertions, tests suggérés et couverture : recette réelle sur le build de production.

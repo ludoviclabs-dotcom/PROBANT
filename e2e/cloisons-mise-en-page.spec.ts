@@ -1,6 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { pinDemoSa } from "./dossier-demo-sa";
+
+// Mise en page éprouvée sur les silos de DEMO SA (lignes, constats) : Altiverre est le dossier par défaut.
+test.beforeEach(async ({ page }) => pinDemoSa(page));
 
 /**
  * Revue par cloison — lisibilité de la liste des silos.
