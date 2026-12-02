@@ -1,0 +1,1246 @@
+{
+  "schema": "dossier-fil-rouge/1",
+  "identifiant": "altiverre-2026",
+  "societe": {
+    "denomination": "Altiverre SAS",
+    "siren": "000000000",
+    "formeJuridique": "SAS",
+    "naf": "23.12Z",
+    "fictive": true
+  },
+  "unite": "EUR",
+  "avertissement": "Société fictive. Données de démonstration, sans valeur de certification.",
+  "exercices": {
+    "2023": {
+      "bilan": {
+        "immo_brut": 79600000,
+        "immo_amort": 43200000,
+        "stock_mp": 5100000,
+        "stock_pf": 3930000,
+        "stock_march": 560000,
+        "dep_stocks": 300000,
+        "clients_brut": 13150000,
+        "dep_clients": 250000,
+        "tva_deductible": 1150000,
+        "autres_creances": 420000,
+        "cca": 310000,
+        "cash": 3300000,
+        "provisions": 600000,
+        "emprunts": 33700000,
+        "cc_associes": 300000,
+        "fournisseurs": 7600000,
+        "frs_immos": 600000,
+        "dettes_sociales": 2900000,
+        "participation_due": 1050000,
+        "forfait_du": 210000,
+        "tva_a_payer": 1900000,
+        "is_du": 150000,
+        "autres_impots": 210000,
+        "autres_dettes": 380000,
+        "pca": 150000,
+        "capital": 5000000,
+        "reserve_legale": 500000,
+        "resultat": 5600000,
+        "reserves_ran": 2920000
+      },
+      "totaux": {
+        "immo_net": 36400000,
+        "stocks_net": 9290000,
+        "clients_net": 12900000,
+        "autres_actifs": 1880000,
+        "cash": 3300000,
+        "actif": 63770000,
+        "equity": 14020000,
+        "provisions": 600000,
+        "dette_fin": 34000000,
+        "fournisseurs": 7600000,
+        "dfs": 6420000,
+        "autres_passifs": 7550000,
+        "passif": 63770000
+      }
+    },
+    "2024": {
+      "compteDeResultat": {
+        "ca": 78600000,
+        "ventes_march": 2800000,
+        "prod_vendue": 75800000,
+        "prod_stockee": 120000,
+        "achats_march": 2050000,
+        "var_march": -30000,
+        "achats_mp": 28300000,
+        "var_mp": -180000,
+        "externes": 14100000,
+        "va": 34480000,
+        "subventions": 180000,
+        "impots_taxes": 1300000,
+        "salaires": 13100000,
+        "charges_sociales": 5611431,
+        "forfait": 211431,
+        "ebe": 14648569,
+        "reprises": 260000,
+        "autres_produits": 90000,
+        "dap_amort": 3900000,
+        "dot_prov": 360000,
+        "dot_risques": 150000,
+        "dot_stocks": 120000,
+        "dot_clients": 90000,
+        "autres_charges": 180000,
+        "prix_expl": 0,
+        "vnc_expl": 0,
+        "amendes_expl": 0,
+        "re": 10558569,
+        "produits_fin": 40000,
+        "interets": 1430000,
+        "rcai": 9168569,
+        "prix_exc": 0,
+        "vnc_exc": 0,
+        "amendes_exc": 12000,
+        "res_exc": -12000,
+        "participation": 1057153,
+        "is_charge": 2068101,
+        "rn": 6031315
+      },
+      "bilan": {
+        "immo_brut": 83800000,
+        "immo_amort": 46600000,
+        "stock_mp": 5280000,
+        "stock_pf": 4050000,
+        "stock_march": 590000,
+        "dep_stocks": 320000,
+        "clients_brut": 13670000,
+        "dep_clients": 270000,
+        "tva_deductible": 1190000,
+        "autres_creances": 430000,
+        "cca": 320000,
+        "cash": 2978000,
+        "provisions": 660000,
+        "emprunts": 32200000,
+        "cc_associes": 300000,
+        "fournisseurs": 7850000,
+        "frs_immos": 640000,
+        "dettes_sociales": 3000000,
+        "participation_due": 1057153,
+        "forfait_du": 211431,
+        "tva_a_payer": 1960000,
+        "is_du": 18101,
+        "autres_impots": 220000,
+        "autres_dettes": 390000,
+        "pca": 160000,
+        "capital": 5000000,
+        "reserve_legale": 500000,
+        "reserves_ran": 4920000,
+        "resultat": 6031315
+      },
+      "totaux": {
+        "immo_net": 37200000,
+        "stocks_net": 9600000,
+        "clients_net": 13400000,
+        "autres_actifs": 1940000,
+        "cash": 2978000,
+        "actif": 65118000,
+        "equity": 16451315,
+        "provisions": 660000,
+        "dette_fin": 32500000,
+        "fournisseurs": 7850000,
+        "dfs": 6466685,
+        "autres_passifs": 7656685,
+        "passif": 65118000
+      },
+      "flux": {
+        "rn": 6031315,
+        "dotations_nettes": 4000000,
+        "pv_cession": 0,
+        "variation_bfr": -593315,
+        "cfo": 9438000,
+        "acquisitions_decaissees": -4660000,
+        "prix_cession": 0,
+        "cfi": -4660000,
+        "emprunts_nouveaux": 3500000,
+        "remboursements": -5000000,
+        "dividendes": -3600000,
+        "cff": -5100000,
+        "variation": -322000,
+        "cash_ouverture": 3300000,
+        "cash_cloture": 2978000,
+        "capex": 4700000
+      },
+      "fiscal": {
+        "pbt": 8099416,
+        "reint_participation": 1057153,
+        "deduc_participation": 1050000,
+        "reint_fixes": 92000,
+        "rf": 8198569,
+        "is_brut": 2049642,
+        "csb": 42459,
+        "reduc_mecenat": 24000,
+        "is_charge": 2068101,
+        "acomptes": 2050000,
+        "B": 6148927,
+        "C": 10420000,
+        "S": 13100000,
+        "VA": 34870000,
+        "participation": 1057153,
+        "forfait": 211431
+      }
+    },
+    "2025": {
+      "compteDeResultat": {
+        "ca": 81800000,
+        "ventes_march": 2900000,
+        "prod_vendue": 78900000,
+        "prod_stockee": 150000,
+        "achats_march": 2120000,
+        "var_march": -20000,
+        "achats_mp": 29150000,
+        "var_mp": -220000,
+        "externes": 14600000,
+        "va": 36320000,
+        "subventions": 190000,
+        "impots_taxes": 1350000,
+        "salaires": 13600000,
+        "charges_sociales": 5830431,
+        "forfait": 230431,
+        "ebe": 15729569,
+        "reprises": 280000,
+        "autres_produits": 95000,
+        "dap_amort": 4100000,
+        "dot_prov": 390000,
+        "dot_risques": 160000,
+        "dot_stocks": 130000,
+        "dot_clients": 100000,
+        "autres_charges": 190000,
+        "prix_expl": 0,
+        "vnc_expl": 0,
+        "amendes_expl": 12000,
+        "re": 11412569,
+        "produits_fin": 45000,
+        "interets": 1365000,
+        "rcai": 10092569,
+        "prix_exc": 0,
+        "vnc_exc": 0,
+        "amendes_exc": 0,
+        "res_exc": 0,
+        "participation": 1152156,
+        "is_charge": 2307976,
+        "rn": 6632437
+      },
+      "bilan": {
+        "immo_brut": 88150000,
+        "immo_amort": 50150000,
+        "stock_mp": 5500000,
+        "stock_pf": 4200000,
+        "stock_march": 610000,
+        "dep_stocks": 340000,
+        "clients_brut": 14290000,
+        "dep_clients": 290000,
+        "tva_deductible": 1230000,
+        "autres_creances": 440000,
+        "cca": 330000,
+        "cash": 3196214,
+        "provisions": 730000,
+        "emprunts": 30700000,
+        "cc_associes": 300000,
+        "fournisseurs": 8100000,
+        "frs_immos": 680000,
+        "dettes_sociales": 3120000,
+        "participation_due": 1152156,
+        "forfait_du": 230431,
+        "tva_a_payer": 2030000,
+        "is_du": 239875,
+        "autres_impots": 230000,
+        "autres_dettes": 400000,
+        "pca": 170000,
+        "capital": 5000000,
+        "reserve_legale": 500000,
+        "reserves_ran": 6951315,
+        "resultat": 6632437
+      },
+      "totaux": {
+        "immo_net": 38000000,
+        "stocks_net": 9970000,
+        "clients_net": 14000000,
+        "autres_actifs": 2000000,
+        "cash": 3196214,
+        "actif": 67166214,
+        "equity": 19083752,
+        "provisions": 730000,
+        "dette_fin": 31000000,
+        "fournisseurs": 8100000,
+        "dfs": 7002462,
+        "autres_passifs": 8252462,
+        "passif": 67166214
+      },
+      "flux": {
+        "rn": 6632437,
+        "dotations_nettes": 4210000,
+        "pv_cession": 0,
+        "variation_bfr": -264223,
+        "cfo": 10578214,
+        "acquisitions_decaissees": -4860000,
+        "prix_cession": 0,
+        "cfi": -4860000,
+        "emprunts_nouveaux": 3700000,
+        "remboursements": -5200000,
+        "dividendes": -4000000,
+        "cff": -5500000,
+        "variation": 218214,
+        "cash_ouverture": 2978000,
+        "cash_cloture": 3196214,
+        "capex": 4900000
+      },
+      "fiscal": {
+        "pbt": 8940413,
+        "reint_participation": 1152156,
+        "deduc_participation": 1057153,
+        "reint_fixes": 92000,
+        "rf": 9127416,
+        "is_brut": 2281854,
+        "csb": 50122,
+        "reduc_mecenat": 24000,
+        "is_charge": 2307976,
+        "acomptes": 2068101,
+        "B": 6845562,
+        "C": 12451315,
+        "S": 13600000,
+        "VA": 36728000,
+        "participation": 1152156,
+        "forfait": 230431
+      }
+    },
+    "2026": {
+      "presente": {
+        "compteDeResultat": {
+          "ca": 85612000,
+          "ventes_march": 3000000,
+          "prod_vendue": 82612000,
+          "prod_stockee": -218000,
+          "achats_march": 2200000,
+          "var_march": -20000,
+          "achats_mp": 29770000,
+          "var_mp": -230000,
+          "externes": 15032000,
+          "va": 38642000,
+          "subventions": 200000,
+          "impots_taxes": 1400000,
+          "salaires": 14000000,
+          "charges_sociales": 6022808,
+          "forfait": 262808,
+          "ebe": 17419192,
+          "reprises": 300000,
+          "autres_produits": 100000,
+          "dap_amort": 4390000,
+          "dot_prov": 410000,
+          "dot_risques": 170000,
+          "dot_stocks": 135000,
+          "dot_clients": 105000,
+          "autres_charges": 200000,
+          "prix_expl": 0,
+          "vnc_expl": 0,
+          "amendes_expl": 12000,
+          "re": 12807192,
+          "produits_fin": 50000,
+          "interets": 1290000,
+          "rcai": 11567192,
+          "prix_exc": 520000,
+          "vnc_exc": 320000,
+          "amendes_exc": 0,
+          "res_exc": 200000,
+          "participation": 1314039,
+          "is_charge": 2715913,
+          "rn": 7737240
+        },
+        "bilan": {
+          "immo_brut": 91250000,
+          "immo_amort": 52860000,
+          "stock_mp": 5730000,
+          "stock_pf": 3982000,
+          "stock_march": 630000,
+          "dep_stocks": 360000,
+          "clients_brut": 14819000,
+          "dep_clients": 310000,
+          "tva_deductible": 1270000,
+          "autres_creances": 450000,
+          "cca": 340000,
+          "cash": 3744776,
+          "provisions": 800000,
+          "emprunts": 28700000,
+          "cc_associes": 300000,
+          "fournisseurs": 8400000,
+          "frs_immos": 720000,
+          "dettes_sociales": 3230000,
+          "participation_due": 1314039,
+          "forfait_du": 262808,
+          "tva_a_payer": 2100000,
+          "is_du": 407937,
+          "autres_impots": 240000,
+          "autres_dettes": 410000,
+          "pca": 180000,
+          "capital": 5000000,
+          "reserve_legale": 500000,
+          "reserves_ran": 8383752,
+          "resultat": 7737240
+        },
+        "totaux": {
+          "immo_net": 38390000,
+          "stocks_net": 9982000,
+          "clients_net": 14509000,
+          "autres_actifs": 2060000,
+          "cash": 3744776,
+          "actif": 68685776,
+          "equity": 21620992,
+          "provisions": 800000,
+          "dette_fin": 29000000,
+          "fournisseurs": 8400000,
+          "dfs": 7554784,
+          "autres_passifs": 8864784,
+          "passif": 68685776
+        },
+        "flux": {
+          "rn": 7737240,
+          "dotations_nettes": 4500000,
+          "pv_cession": -200000,
+          "variation_bfr": 251322,
+          "cfo": 12288562,
+          "acquisitions_decaissees": -5060000,
+          "prix_cession": 520000,
+          "cfi": -4540000,
+          "emprunts_nouveaux": 3400000,
+          "remboursements": -5400000,
+          "dividendes": -5200000,
+          "cff": -7200000,
+          "variation": 548562,
+          "cash_ouverture": 3196214,
+          "cash_cloture": 3744776,
+          "capex": 5100000
+        },
+        "fiscal": {
+          "pbt": 10453153,
+          "reint_participation": 1314039,
+          "deduc_participation": 1152156,
+          "reint_fixes": 92000,
+          "rf": 10707036,
+          "is_brut": 2676759,
+          "csb": 63154,
+          "reduc_mecenat": 24000,
+          "is_charge": 2715913,
+          "acomptes": 2307976,
+          "B": 8030277,
+          "C": 13883752,
+          "S": 14000000,
+          "VA": 39080000,
+          "participation": 1314039,
+          "forfait": 262808
+        }
+      },
+      "audite": {
+        "compteDeResultat": {
+          "ca": 85000000,
+          "ventes_march": 3000000,
+          "prod_vendue": 82000000,
+          "prod_stockee": 180000,
+          "achats_march": 2200000,
+          "var_march": -20000,
+          "achats_mp": 29770000,
+          "var_mp": -230000,
+          "externes": 15100000,
+          "va": 38360000,
+          "subventions": 200000,
+          "impots_taxes": 1400000,
+          "salaires": 14000000,
+          "charges_sociales": 6001663,
+          "forfait": 241663,
+          "ebe": 17158337,
+          "reprises": 300000,
+          "autres_produits": 100000,
+          "dap_amort": 4300000,
+          "dot_prov": 1045000,
+          "dot_risques": 650000,
+          "dot_stocks": 135000,
+          "dot_clients": 260000,
+          "autres_charges": 200000,
+          "prix_expl": 520000,
+          "vnc_expl": 320000,
+          "amendes_expl": 12000,
+          "re": 12201337,
+          "produits_fin": 50000,
+          "interets": 1290000,
+          "rcai": 10961337,
+          "prix_exc": 0,
+          "vnc_exc": 0,
+          "amendes_exc": 0,
+          "res_exc": 0,
+          "participation": 1208316,
+          "is_charge": 2507801,
+          "rn": 7245220
+        },
+        "bilan": {
+          "immo_brut": 91250000,
+          "immo_amort": 52770000,
+          "stock_mp": 5730000,
+          "stock_pf": 4380000,
+          "stock_march": 630000,
+          "dep_stocks": 360000,
+          "clients_brut": 14765000,
+          "dep_clients": 465000,
+          "tva_deductible": 1298000,
+          "autres_creances": 450000,
+          "cca": 412000,
+          "cash": 3798776,
+          "provisions": 1280000,
+          "emprunts": 28700000,
+          "cc_associes": 300000,
+          "fournisseurs": 8568000,
+          "frs_immos": 720000,
+          "dettes_sociales": 3230000,
+          "participation_due": 1208316,
+          "forfait_du": 241663,
+          "tva_a_payer": 2100000,
+          "is_du": 199825,
+          "autres_impots": 240000,
+          "autres_dettes": 410000,
+          "pca": 792000,
+          "capital": 5000000,
+          "reserve_legale": 500000,
+          "reserves_ran": 8383752,
+          "resultat": 7245220
+        },
+        "totaux": {
+          "immo_net": 38480000,
+          "stocks_net": 10380000,
+          "clients_net": 14300000,
+          "autres_actifs": 2160000,
+          "cash": 3798776,
+          "actif": 69118776,
+          "equity": 21128972,
+          "provisions": 1280000,
+          "dette_fin": 29000000,
+          "fournisseurs": 8568000,
+          "dfs": 7219804,
+          "autres_passifs": 9141804,
+          "passif": 69118776
+        },
+        "flux": {
+          "rn": 7245220,
+          "dotations_nettes": 5045000,
+          "pv_cession": -200000,
+          "variation_bfr": 252342,
+          "cfo": 12342562,
+          "acquisitions_decaissees": -5060000,
+          "prix_cession": 520000,
+          "cfi": -4540000,
+          "emprunts_nouveaux": 3400000,
+          "remboursements": -5400000,
+          "dividendes": -5200000,
+          "cff": -7200000,
+          "variation": 602562,
+          "cash_ouverture": 3196214,
+          "cash_cloture": 3798776,
+          "capex": 5100000
+        },
+        "fiscal": {
+          "pbt": 9753021,
+          "reint_participation": 1208316,
+          "deduc_participation": 1152156,
+          "reint_fixes": 92000,
+          "rf": 9901181,
+          "is_brut": 2475295,
+          "csb": 56506,
+          "reduc_mecenat": 24000,
+          "is_charge": 2507801,
+          "acomptes": 2307976,
+          "B": 7425886,
+          "C": 13883752,
+          "S": 14000000,
+          "VA": 38998000,
+          "participation": 1208316,
+          "forfait": 241663
+        }
+      }
+    }
+  },
+  "seuils": {
+    "base": "chiffre d'affaires présenté",
+    "baseMontant": 85612000,
+    "signification": 428060,
+    "planification": 321045,
+    "remontee": 21403
+  },
+  "pointsAudit": [
+    {
+      "id": "A1",
+      "cycle": "Ventes",
+      "constat": "Factures de fin décembre, 612 000 € hors taxes, pour des livraisons de janvier 2027. Le stock correspondant, 398 000 €, avait été sorti.",
+      "effetResultat": -214000,
+      "sort": "corrige",
+      "pieces": [
+        "Bons de livraison de janvier 2027",
+        "Inventaire physique"
+      ]
+    },
+    {
+      "id": "A2",
+      "cycle": "Provisions",
+      "constat": "Réclamation sur le chantier de façade, risque estimé à 480 000 € par l'avocat, aucune provision.",
+      "effetResultat": -480000,
+      "sort": "corrige",
+      "pieces": [
+        "Lettre de l'avocat"
+      ]
+    },
+    {
+      "id": "A3",
+      "cycle": "Clients",
+      "constat": "Client en redressement judiciaire depuis octobre, créance de 186 000 € TTC non dépréciée, soit 155 000 € hors taxes.",
+      "effetResultat": -155000,
+      "sort": "corrige",
+      "pieces": [
+        "Balance âgée clients",
+        "Jugement d'ouverture"
+      ]
+    },
+    {
+      "id": "A4",
+      "cycle": "Stocks",
+      "constat": "Stock à rotation lente de 410 000 € déprécié de 60 000 €, quand 205 000 € seraient justifiés.",
+      "effetResultat": -145000,
+      "sort": "non_corrige",
+      "pieces": [
+        "Inventaire physique"
+      ]
+    },
+    {
+      "id": "A5",
+      "cycle": "Charges externes",
+      "constat": "Prime d'assurance de 96 000 € payée le 1er octobre pour douze mois, passée entièrement en charge.",
+      "effetResultat": 72000,
+      "sort": "corrige",
+      "pieces": [
+        "Contrat d'assurance"
+      ]
+    },
+    {
+      "id": "A6",
+      "cycle": "Immobilisations",
+      "constat": "Ligne de trempe mise en service le 1er juillet et amortie sur douze mois : 180 000 € au lieu de 90 000 €.",
+      "effetResultat": 90000,
+      "sort": "corrige",
+      "pieces": [
+        "Tableau des immobilisations",
+        "Procès-verbal de mise en service"
+      ]
+    },
+    {
+      "id": "A7",
+      "cycle": "Fournisseurs",
+      "constat": "Factures d'énergie de décembre non parvenues, 140 000 € hors taxes.",
+      "effetResultat": -140000,
+      "sort": "corrige",
+      "pieces": [
+        "Factures reçues en janvier 2027"
+      ]
+    },
+    {
+      "id": "A8",
+      "cycle": "Trésorerie",
+      "constat": "Virement client de 54 000 € reçu le 30 décembre, absent des livres.",
+      "effetResultat": 0,
+      "sort": "reclassement",
+      "pieces": [
+        "Relevé bancaire de décembre"
+      ]
+    },
+    {
+      "id": "A9",
+      "cycle": "TVA",
+      "constat": "Écart de 61 200 € entre la déclaration de décembre et le compte de TVA collectée, expliqué par 306 000 € de prestations de pose non encaissées.",
+      "effetResultat": 0,
+      "sort": "justifie",
+      "pieces": [
+        "Déclaration de TVA de décembre"
+      ]
+    },
+    {
+      "id": "A10",
+      "cycle": "Engagements",
+      "constat": "Crédit-bail absent de l'annexe : 2 100 000 € de redevances restantes.",
+      "effetResultat": 0,
+      "sort": "information",
+      "pieces": [
+        "Contrat de crédit-bail"
+      ]
+    },
+    {
+      "id": "A11",
+      "cycle": "Engagements",
+      "constat": "Engagements de retraite de 1 240 000 € mentionnés en annexe et non provisionnés.",
+      "effetResultat": 0,
+      "sort": "information",
+      "pieces": [
+        "Évaluation des engagements de retraite"
+      ]
+    },
+    {
+      "id": "A12",
+      "cycle": "Clients",
+      "constat": "Affacturage sans recours, 980 000 € de créances cédées, confirmé par le factor.",
+      "effetResultat": 0,
+      "sort": "information",
+      "pieces": [
+        "Confirmation du factor"
+      ]
+    },
+    {
+      "id": "A13",
+      "cycle": "Capitaux propres",
+      "constat": "Dividende de 5 200 000 € conforme à la décision de l'associé unique, tableau de variation sans écart.",
+      "effetResultat": 0,
+      "sort": "aucun_ecart",
+      "pieces": [
+        "Décision de l'associé unique",
+        "Tableau de variation des capitaux propres"
+      ]
+    },
+    {
+      "id": "A14",
+      "cycle": "Personnel",
+      "constat": "Provision pour congés payés sous-évaluée de 58 000 €.",
+      "effetResultat": -58000,
+      "sort": "non_corrige",
+      "pieces": [
+        "Livre de paie"
+      ]
+    },
+    {
+      "id": "A15",
+      "cycle": "Fichier des écritures",
+      "constat": "Fichier admissible, observations de méthode sans alerte bloquante.",
+      "effetResultat": 0,
+      "sort": "observation",
+      "pieces": [
+        "Fichier des écritures comptables"
+      ]
+    },
+    {
+      "id": "A16",
+      "cycle": "Parties liées",
+      "constat": "Loyer de 330 000 € versé à la SCI familiale pour une valeur de marché estimée à 440 000 €, et rémunération du président.",
+      "effetResultat": 0,
+      "sort": "information",
+      "pieces": [
+        "Bail"
+      ]
+    },
+    {
+      "id": "A17",
+      "cycle": "Présentation",
+      "constat": "Cession de la plateforme classée en résultat exceptionnel, alors qu'elle relève de l'exploitation depuis le règlement ANC 2022-06.",
+      "effetResultat": 0,
+      "sort": "reclassement",
+      "pieces": [
+        "Acte de cession",
+        "Tableau des immobilisations"
+      ]
+    }
+  ],
+  "journalAjustement": [
+    {
+      "point": "A1",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A1-1",
+      "libelle": "Ventes facturées avant livraison",
+      "lignes": [
+        {
+          "compte": "701000",
+          "debit": 612000,
+          "credit": 0
+        },
+        {
+          "compte": "487000",
+          "debit": 0,
+          "credit": 612000
+        }
+      ]
+    },
+    {
+      "point": "A1",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A1-2",
+      "libelle": "Stock de produits finis réintégré",
+      "lignes": [
+        {
+          "compte": "355000",
+          "debit": 398000,
+          "credit": 0
+        },
+        {
+          "compte": "713500",
+          "debit": 0,
+          "credit": 398000
+        }
+      ]
+    },
+    {
+      "point": "A2",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A2",
+      "libelle": "Provision pour le litige de chantier",
+      "lignes": [
+        {
+          "compte": "681500",
+          "debit": 480000,
+          "credit": 0
+        },
+        {
+          "compte": "151100",
+          "debit": 0,
+          "credit": 480000
+        }
+      ]
+    },
+    {
+      "point": "A3",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A3-1",
+      "libelle": "Reclassement en clients douteux",
+      "lignes": [
+        {
+          "compte": "416000",
+          "aux": "C017",
+          "debit": 186000,
+          "credit": 0
+        },
+        {
+          "compte": "411000",
+          "aux": "C017",
+          "debit": 0,
+          "credit": 186000
+        }
+      ]
+    },
+    {
+      "point": "A3",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A3-2",
+      "libelle": "Dépréciation de la créance douteuse",
+      "lignes": [
+        {
+          "compte": "681740",
+          "debit": 155000,
+          "credit": 0
+        },
+        {
+          "compte": "491000",
+          "debit": 0,
+          "credit": 155000
+        }
+      ]
+    },
+    {
+      "point": "A5",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A5",
+      "libelle": "Prime d'assurance constatée d'avance",
+      "lignes": [
+        {
+          "compte": "486000",
+          "debit": 72000,
+          "credit": 0
+        },
+        {
+          "compte": "616000",
+          "debit": 0,
+          "credit": 72000
+        }
+      ]
+    },
+    {
+      "point": "A6",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A6",
+      "libelle": "Amortissement ramené à six mois",
+      "lignes": [
+        {
+          "compte": "281540",
+          "debit": 90000,
+          "credit": 0
+        },
+        {
+          "compte": "681120",
+          "debit": 0,
+          "credit": 90000
+        }
+      ]
+    },
+    {
+      "point": "A7",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A7",
+      "libelle": "Factures d'énergie non parvenues",
+      "lignes": [
+        {
+          "compte": "606100",
+          "debit": 140000,
+          "credit": 0
+        },
+        {
+          "compte": "445860",
+          "debit": 28000,
+          "credit": 0
+        },
+        {
+          "compte": "408100",
+          "debit": 0,
+          "credit": 168000
+        }
+      ]
+    },
+    {
+      "point": "A8",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A8",
+      "libelle": "Encaissement client du 30 décembre",
+      "lignes": [
+        {
+          "compte": "512000",
+          "debit": 54000,
+          "credit": 0
+        },
+        {
+          "compte": "411000",
+          "aux": "C008",
+          "debit": 0,
+          "credit": 54000
+        }
+      ]
+    },
+    {
+      "point": "A17",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A17-1",
+      "libelle": "Prix de cession reclassé en exploitation",
+      "lignes": [
+        {
+          "compte": "775000",
+          "debit": 520000,
+          "credit": 0
+        },
+        {
+          "compte": "757000",
+          "debit": 0,
+          "credit": 520000
+        }
+      ]
+    },
+    {
+      "point": "A17",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-A17-2",
+      "libelle": "Valeur nette cédée reclassée en exploitation",
+      "lignes": [
+        {
+          "compte": "657000",
+          "debit": 320000,
+          "credit": 0
+        },
+        {
+          "compte": "675000",
+          "debit": 0,
+          "credit": 320000
+        }
+      ]
+    },
+    {
+      "point": "RECALCUL",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-R-1",
+      "libelle": "Participation recalculée",
+      "lignes": [
+        {
+          "compte": "428400",
+          "debit": 105723,
+          "credit": 0
+        },
+        {
+          "compte": "691000",
+          "debit": 0,
+          "credit": 105723
+        }
+      ]
+    },
+    {
+      "point": "RECALCUL",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-R-2",
+      "libelle": "Forfait social recalculé",
+      "lignes": [
+        {
+          "compte": "438600",
+          "debit": 21145,
+          "credit": 0
+        },
+        {
+          "compte": "645800",
+          "debit": 0,
+          "credit": 21145
+        }
+      ]
+    },
+    {
+      "point": "RECALCUL",
+      "journal": "OD",
+      "date": "20261231",
+      "piece": "AJ-R-3",
+      "libelle": "Impôt recalculé",
+      "lignes": [
+        {
+          "compte": "444000",
+          "debit": 208112,
+          "credit": 0
+        },
+        {
+          "compte": "695000",
+          "debit": 0,
+          "credit": 208112
+        }
+      ]
+    }
+  ],
+  "anomaliesNonCorrigees": [
+    {
+      "id": "A4",
+      "montant": 145000
+    },
+    {
+      "id": "A14",
+      "montant": 58000
+    }
+  ],
+  "engagementsHorsBilan": [
+    {
+      "libelle": "Crédit-bail, cinq redevances annuelles de 420 000 € restantes",
+      "montant": 2100000,
+      "point": "A10"
+    },
+    {
+      "libelle": "Engagements de retraite non provisionnés",
+      "montant": 1240000,
+      "point": "A11"
+    },
+    {
+      "libelle": "Créances cédées sans recours au factor",
+      "montant": 980000,
+      "point": "A12"
+    }
+  ],
+  "passageValorisation": {
+    "convention": "ebit = résultat d'exploitation − participation ; ebitda = ebit + dotations aux amortissements",
+    "postesFinVal": {
+      "2024": {
+        "revenue": 78600000,
+        "ebitda": 13401416,
+        "da": 3900000,
+        "ebit": 9501416,
+        "netIncome": 6031315,
+        "cash": 2978000,
+        "receivables": 13400000,
+        "inventory": 9600000,
+        "fixedAssets": 37200000,
+        "payables": 7850000,
+        "debt": 32500000,
+        "equity": 16451315,
+        "capex": 4700000,
+        "cfo": 9438000,
+        "shareCapital": 5000000,
+        "otherCurrentAssets": 1940000,
+        "otherCurrentLiabilities": 7656685,
+        "provisions": 660000
+      },
+      "2025": {
+        "revenue": 81800000,
+        "ebitda": 14360413,
+        "da": 4100000,
+        "ebit": 10260413,
+        "netIncome": 6632437,
+        "cash": 3196214,
+        "receivables": 14000000,
+        "inventory": 9970000,
+        "fixedAssets": 38000000,
+        "payables": 8100000,
+        "debt": 31000000,
+        "equity": 19083752,
+        "capex": 4900000,
+        "cfo": 10578214,
+        "shareCapital": 5000000,
+        "otherCurrentAssets": 2000000,
+        "otherCurrentLiabilities": 8252462,
+        "provisions": 730000
+      },
+      "2026": {
+        "revenue": 85000000,
+        "ebitda": 15293021,
+        "da": 4300000,
+        "ebit": 10993021,
+        "netIncome": 7245220,
+        "cash": 3798776,
+        "receivables": 14300000,
+        "inventory": 10380000,
+        "fixedAssets": 38480000,
+        "payables": 8568000,
+        "debt": 29000000,
+        "equity": 21128972,
+        "capex": 5100000,
+        "cfo": 12342562,
+        "shareCapital": 5000000,
+        "otherCurrentAssets": 2160000,
+        "otherCurrentLiabilities": 9141804,
+        "provisions": 1280000
+      }
+    },
+    "echeancesEmpruntsAMoinsDunAn": {
+      "2024": 5200000,
+      "2025": 5400000,
+      "2026": 5600000
+    },
+    "ebitdaNormalise": [
+      {
+        "exercice": "2024",
+        "ebitda": 13401416,
+        "retraitements": [
+          {
+            "libelle": "Fermeture de l'atelier secondaire",
+            "montant": 310000
+          },
+          {
+            "libelle": "Loyer de la SCI ramené au prix de marché",
+            "montant": -110000,
+            "point": "A16"
+          },
+          {
+            "libelle": "Rémunération du président ramenée au marché",
+            "montant": 80000,
+            "point": "A16"
+          }
+        ],
+        "total": 280000,
+        "ebitdaNormalise": 13681416
+      },
+      {
+        "exercice": "2025",
+        "ebitda": 14360413,
+        "retraitements": [
+          {
+            "libelle": "Litige prud'homal",
+            "montant": 240000
+          },
+          {
+            "libelle": "Redevances de crédit-bail, retraitées en dette",
+            "montant": 420000,
+            "point": "A10"
+          },
+          {
+            "libelle": "Loyer de la SCI ramené au prix de marché",
+            "montant": -110000,
+            "point": "A16"
+          },
+          {
+            "libelle": "Rémunération du président ramenée au marché",
+            "montant": 90000,
+            "point": "A16"
+          }
+        ],
+        "total": 640000,
+        "ebitdaNormalise": 15000413
+      },
+      {
+        "exercice": "2026",
+        "ebitda": 15293021,
+        "retraitements": [
+          {
+            "libelle": "Provision pour le litige de chantier",
+            "montant": 480000,
+            "point": "A2"
+          },
+          {
+            "libelle": "Plus-value de cession de la plateforme",
+            "montant": -200000,
+            "point": "A17"
+          },
+          {
+            "libelle": "Anomalies non corrigées",
+            "montant": -203000,
+            "point": "A4, A14"
+          },
+          {
+            "libelle": "Redevances de crédit-bail, retraitées en dette",
+            "montant": 420000,
+            "point": "A10"
+          },
+          {
+            "libelle": "Loyer de la SCI ramené au prix de marché",
+            "montant": -110000,
+            "point": "A16"
+          },
+          {
+            "libelle": "Rémunération du président ramenée au marché",
+            "montant": 90000,
+            "point": "A16"
+          }
+        ],
+        "total": 477000,
+        "ebitdaNormalise": 15770021
+      }
+    ],
+    "detteNetteAjustee": {
+      "detteBrute": 29000000,
+      "tresorerie": 3798776,
+      "detteNette": 25201224,
+      "ajustements": [
+        {
+          "libelle": "Crédit-bail : cinq redevances de 420 000 € actualisées à 6 %",
+          "montant": 1769193,
+          "point": "A10"
+        },
+        {
+          "libelle": "Engagements de retraite",
+          "montant": 1240000,
+          "point": "A11"
+        },
+        {
+          "libelle": "Affacturage sans recours",
+          "montant": 980000,
+          "point": "A12"
+        },
+        {
+          "libelle": "Provision pour le litige de chantier",
+          "montant": 480000,
+          "point": "A2"
+        }
+      ],
+      "detteNetteAjustee": 29670417
+    }
+  },
+  "fichierDesEcritures": {
+    "nom": "000000000FEC20261231.txt",
+    "etat": "comptes présentés",
+    "ecritures": 6389,
+    "lignes": 16250,
+    "empreinte": "sha256:c71f653541da791f75fac23f071c678e0d76e85d8dfe4db3f29ea74c7465cdd3"
+  },
+  "bouclages": {
+    "verifiesParLeModele": 26
+  },
+  "empreinte": "sha256:559d4b42313bd949a6666fa1ee3aa792a559a9c85b2b5bc4d08204a1dc9e5132"
+}
