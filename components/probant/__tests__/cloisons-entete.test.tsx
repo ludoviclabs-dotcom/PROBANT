@@ -54,8 +54,8 @@ function renderHeader(snapshot: DossierSnapshot) {
 
 it.each([
   ["dossier démo", () => buildDemoDossierSnapshot(), "Démo", "SIREN 000 000 000 · Exercice 2024"],
-  ["dossier de session avec SIREN", () => sessionSnapshot("552100554"), "Session", "SIREN 552 100 554 · "],
-  ["dossier persistant", () => ({ ...sessionSnapshot("552100554"), sourceKind: "persistent" as const }), "Persistant", "SIREN 552 100 554 · "],
+  ["dossier de session avec SIREN", () => sessionSnapshot("999999999"), "Session", "SIREN 999 999 999 · "],
+  ["dossier persistant", () => ({ ...sessionSnapshot("999999999"), sourceKind: "persistent" as const }), "Persistant", "SIREN 999 999 999 · "],
 ])("%s : badge et SIREN réels du dossier actif", (_cas, snapshot, badge, siren) => {
   const header = renderHeader(snapshot());
   expect(header.badge).toBe(badge);

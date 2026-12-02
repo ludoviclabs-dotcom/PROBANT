@@ -6,7 +6,7 @@ import { parseFec } from "@/lib/fec/parser";
 import { rapprocher } from "@/lib/rapprochement";
 import { hasBlockingIngestionFinding, runRules } from "@/lib/rules-engine";
 import {
-  DATE_REFERENCE, NOM_FEC, SIREN_FICTIF, balance, construireCycles, construireModele, construirePaquet,
+  DATE_REFERENCE, NOM_FEC, SIREN_FICTIF, balance, construireCycles, construireModele, construirePaquet, controleImpot,
   empreinteDe, genererLivres, journalAjustement, lireComptes, serialiserPaquet, verifierBouclages, versFec,
 } from "..";
 
@@ -96,6 +96,38 @@ describe("dossier fil rouge Altiverre 2026 — fichier des écritures dans les m
   it("ne déclenche que les observations prévues", () => {
     expect(findings.map((f) => f.ruleId).sort()).toEqual(EXPECTED_RULES);
   });
+
+  it("équilibre le fichier lu par écriture, par journal et par mois", () => {
+    const soldes = new Map<string, number>();
+    for (const e of parsed.entries) {
+      const c = Math.round(e.debit * 100) - Math.round(e.credit * 100);
+      for (const cle of [`écriture ${e.journalCode} ${e.ecritureNum}`, `journal ${e.journalCode}`, `mois ${e.ecritureDate.slice(0, 6)}`]) {
+        soldes.set(cle, (soldes.get(cle) ?? 0) + c);
+      }
+    }
+    expect([...soldes].filter(([, solde]) => solde !== 0)).toEqual([]);
+    expect([...soldes.keys()].filter((k) => k.startsWith("écriture ")).length).toBe(livres.ecritures.length);
+    expect([...soldes.keys()].filter((k) => k.startsWith("mois ")).sort())
+      .toEqual(Array.from({ length: 12 }, (_, i) => `mois 2026${String(i + 1).padStart(2, "0")}`));
+  });
+});
+
+describe("dossier fil rouge Altiverre 2026 — moteur d'impôt sur les sociétés", () => {
+  const audite = controleImpot(modele, "2026_audite");
+  const presente = controleImpot(modele, "2026_presente");
+
+  it("recalcule le résultat fiscal et l'impôt annoncés par la spécification", () => {
+    expect(audite).toMatchObject({ resultatFiscal: 9_901_181, baseImposable: 9_901_181, impotLiquide: 2_475_295, declarationConcordante: true, bareme: "is-rate-schedule-2026" });
+    expect(presente).toMatchObject({ resultatFiscal: 10_707_036, baseImposable: 10_707_036, impotLiquide: 2_676_759, declarationConcordante: true });
+  });
+
+  it("explique à l'euro l'écart avec la charge d'impôt comptabilisée", () => {
+    // Contribution sociale et réduction mécénat sont hors du périmètre du moteur.
+    expect(audite).toMatchObject({ issue: "reconciliation_difference", chargeComptabilisee: 2_507_801, ecart: 32_506, ecartNonExplique: 0 });
+    expect(audite.explication.map((e) => e.montant)).toEqual([56_506, -24_000]);
+    expect(presente).toMatchObject({ chargeComptabilisee: 2_715_913, ecart: 39_154, ecartNonExplique: 0 });
+    expect(presente.explication.map((e) => e.montant)).toEqual([63_154, -24_000]);
+  });
 });
 
 describe("dossier fil rouge Altiverre 2026 — rapprochements", () => {
@@ -142,6 +174,19 @@ describe("dossier fil rouge Altiverre 2026 — paquet de comptes audités", () =
     expect(v.ebitdaNormalise.map((e) => e.ebitdaNormalise)).toEqual([13_681_416, 15_000_413, 15_770_021]);
     expect(v.detteNetteAjustee).toMatchObject({ detteNette: 25_201_224, detteNetteAjustee: 29_670_417 });
     expect(paquet.seuils).toMatchObject({ signification: 428_060, planification: 321_045, remontee: 21_403 });
+  });
+
+  it("fige les résultats des moteurs réels", () => {
+    const c = paquet.controlesProbant;
+    expect(c.fichierDesEcritures).toMatchObject({ lignesLues: 16_250, erreursDeLecture: 0, admissible: true });
+    expect(c.fichierDesEcritures.observations.map((o) => o.regle)).toEqual(EXPECTED_RULES);
+    expect(Object.fromEntries(c.rapprochements.map((r) => [r.cycle, r.ecart]))).toEqual({
+      clients: 0, fournisseurs: 0, stocks: 398_000, immobilisations: 90_000, tresorerie: 54_000, paie: 0, capitaux: 0, fiscal: -61_200,
+    });
+    expect(c.seuils).toMatchObject({ signification: 428_060, planification: 321_045, remontee: 21_403 });
+    expect(paquet.seuils).toMatchObject({ baseMontant: c.seuils.baseMontant, signification: c.seuils.signification, planification: c.seuils.planification, remontee: c.seuils.remontee });
+    expect(c.impot.audite).toMatchObject({ resultatFiscal: 9_901_181, impotLiquide: 2_475_295, ecart: 32_506, ecartNonExplique: 0 });
+    expect(c.impot.audite.chargeComptabilisee).toBe(paquet.exercices["2026"].audite.compteDeResultat.is_charge);
   });
 
   it("explique le passage du résultat présenté au résultat audité", () => {

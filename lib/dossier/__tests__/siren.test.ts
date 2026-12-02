@@ -8,8 +8,8 @@ describe("SIREN du dossier pour affichage", () => {
   });
 
   it("un SIREN renseigné est conservé, groupé par trois chiffres à l'affichage", () => {
-    expect(sirenRenseigne(" 552100554 ")).toBe("552100554");
-    expect(libelleSiren("552100554")).toBe("SIREN 552 100 554");
+    expect(sirenRenseigne(" 999999999 ")).toBe("999999999");
+    expect(libelleSiren("999999999")).toBe("SIREN 999 999 999");
     // SIREN fictif du jeu de démonstration : une donnée, pas un remplissage.
     expect(libelleSiren("000000000")).toBe("SIREN 000 000 000");
   });
