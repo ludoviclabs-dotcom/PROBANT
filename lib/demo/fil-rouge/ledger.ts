@@ -270,6 +270,9 @@ export function genererLivres(modele: ModeleFilRouge = construireModele()): Livr
   // --- Ventes -----------------------------------------------------------------
   const ventes = [
     { compte: "701000", total: 78_612_000, decembre: 9_640_000, n: 150 },
+    // Facturé 4 010 000 € ; après l'extourne des produits constatés d'avance 2025
+    // (EXT-PCA, + 170 000 €) et la constatation de ceux de 2026 (INV-PCA, − 180 000 €),
+    // le compte 706 retombe sur les 4 000 000 € de prestations du modèle.
     { compte: "706000", total: 4_010_000, decembre: 500_000, n: 12 },
     { compte: "707000", total: 3_000_000, decembre: 360_000, n: 10 },
   ];

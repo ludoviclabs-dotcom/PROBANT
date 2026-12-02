@@ -1239,8 +1239,163 @@
     "lignes": 16250,
     "empreinte": "sha256:c71f653541da791f75fac23f071c678e0d76e85d8dfe4db3f29ea74c7465cdd3"
   },
+  "controlesProbant": {
+    "fichierDesEcritures": {
+      "lignesLues": 16250,
+      "erreursDeLecture": 0,
+      "admissible": true,
+      "observations": [
+        {
+          "regle": "R-IN-002",
+          "gravite": "informatif",
+          "titre": "Seuil de matérialité indicatif",
+          "lignes": 0
+        },
+        {
+          "regle": "R-ME-001",
+          "gravite": "majeur",
+          "titre": "Écritures manuelles tardives sur comptes de résultat",
+          "lignes": 22
+        },
+        {
+          "regle": "R-ME-003",
+          "gravite": "mineur",
+          "titre": "Aucun produit non encore facturé (compte 418) détecté",
+          "lignes": 0
+        }
+      ]
+    },
+    "seuils": {
+      "base": "chiffre_affaires",
+      "baseMontant": 85612000,
+      "taux": 0.005,
+      "signification": 428060,
+      "planification": 321045,
+      "remontee": 21403
+    },
+    "rapprochements": [
+      {
+        "cycle": "clients",
+        "ecart": 0,
+        "groupesEnEcart": 0,
+        "points": [
+          "A3",
+          "A8",
+          "A12"
+        ]
+      },
+      {
+        "cycle": "fournisseurs",
+        "ecart": 0,
+        "groupesEnEcart": 0,
+        "points": []
+      },
+      {
+        "cycle": "stocks",
+        "ecart": 398000,
+        "groupesEnEcart": 3,
+        "points": [
+          "A1",
+          "A4"
+        ]
+      },
+      {
+        "cycle": "immobilisations",
+        "ecart": 90000,
+        "groupesEnEcart": 1,
+        "points": [
+          "A6",
+          "A17"
+        ]
+      },
+      {
+        "cycle": "tresorerie",
+        "ecart": 54000,
+        "groupesEnEcart": 1,
+        "points": [
+          "A8"
+        ]
+      },
+      {
+        "cycle": "paie",
+        "ecart": 0,
+        "groupesEnEcart": 0,
+        "points": [
+          "A14"
+        ]
+      },
+      {
+        "cycle": "capitaux",
+        "ecart": 0,
+        "groupesEnEcart": 0,
+        "points": [
+          "A13"
+        ]
+      },
+      {
+        "cycle": "fiscal",
+        "ecart": -61200,
+        "groupesEnEcart": 1,
+        "points": [
+          "A9"
+        ]
+      }
+    ],
+    "impot": {
+      "presente": {
+        "moteur": "tax-05-corporate-income-tax-1.1.0",
+        "versionDeCalcul": "2026.2.0",
+        "bareme": "is-rate-schedule-2026",
+        "issue": "reconciliation_difference",
+        "resultatFiscal": 10707036,
+        "baseImposable": 10707036,
+        "impotLiquide": 2676759,
+        "declarationConcordante": true,
+        "chargeComptabilisee": 2715913,
+        "ecart": 39154,
+        "explication": [
+          {
+            "libelle": "Contribution sociale sur l'impôt sur les sociétés comptabilisée",
+            "reference": "CGI, art. 235 ter ZC",
+            "montant": 63154
+          },
+          {
+            "libelle": "Réduction d'impôt mécénat comptabilisée",
+            "reference": "CGI, art. 238 bis",
+            "montant": -24000
+          }
+        ],
+        "ecartNonExplique": 0
+      },
+      "audite": {
+        "moteur": "tax-05-corporate-income-tax-1.1.0",
+        "versionDeCalcul": "2026.2.0",
+        "bareme": "is-rate-schedule-2026",
+        "issue": "reconciliation_difference",
+        "resultatFiscal": 9901181,
+        "baseImposable": 9901181,
+        "impotLiquide": 2475295,
+        "declarationConcordante": true,
+        "chargeComptabilisee": 2507801,
+        "ecart": 32506,
+        "explication": [
+          {
+            "libelle": "Contribution sociale sur l'impôt sur les sociétés comptabilisée",
+            "reference": "CGI, art. 235 ter ZC",
+            "montant": 56506
+          },
+          {
+            "libelle": "Réduction d'impôt mécénat comptabilisée",
+            "reference": "CGI, art. 238 bis",
+            "montant": -24000
+          }
+        ],
+        "ecartNonExplique": 0
+      }
+    }
+  },
   "bouclages": {
     "verifiesParLeModele": 26
   },
-  "empreinte": "sha256:559d4b42313bd949a6666fa1ee3aa792a559a9c85b2b5bc4d08204a1dc9e5132"
+  "empreinte": "sha256:4d96edcbcbaad511061db4078d1229eb68680b86832f9dabd6c9fc0a79086b84"
 }

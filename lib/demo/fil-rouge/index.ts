@@ -5,3 +5,5 @@ export * from "./fec";
 export * from "./adjustments";
 export * from "./pieces";
 export * from "./paquet";
+export * from "./impot";
+export * from "./moteurs";

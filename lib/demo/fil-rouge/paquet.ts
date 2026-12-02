@@ -10,6 +10,7 @@ import { construireModele, verifierBouclages, type Exercice, type ModeleFilRouge
 import { NOM_FEC, SIREN_FICTIF, genererLivres } from "./ledger";
 import { versFec } from "./fec";
 import { POINTS_AUDIT, journalAjustement } from "./adjustments";
+import { executerMoteurs } from "./moteurs";
 
 export const SCHEMA_PAQUET = "dossier-fil-rouge/1";
 
@@ -83,8 +84,8 @@ export function construirePaquet(m: ModeleFilRouge = construireModele()) {
     { libelle: "Provision pour le litige de chantier", montant: 480_000, point: "A2" },
   ];
   const detteNette = aud.tot.dette_fin - aud.tot.cash;
-  const ca = m["2026_presente"].cr.ca;
-  const signification = Math.round(ca * 0.005);
+  const moteurs = executerMoteurs(m, livres);
+  const { signification, planification, remontee, baseMontant } = moteurs.seuils;
   const contenu = {
     schema: SCHEMA_PAQUET,
     identifiant: "altiverre-2026",
@@ -100,7 +101,7 @@ export function construirePaquet(m: ModeleFilRouge = construireModele()) {
         audite: { compteDeResultat: aud.cr, bilan: aud.bilan, totaux: aud.tot, flux: aud.flux, fiscal: aud.fiscal },
       },
     },
-    seuils: { base: "chiffre d'affaires présenté", baseMontant: ca, signification, planification: Math.round(signification * 0.75), remontee: Math.round(signification * 0.05) },
+    seuils: { base: "chiffre d'affaires présenté", baseMontant, signification, planification, remontee },
     pointsAudit: POINTS_AUDIT,
     journalAjustement: journalAjustement(m),
     anomaliesNonCorrigees: POINTS_AUDIT.filter((p) => p.sort === "non_corrige").map((p) => ({ id: p.id, montant: -p.effetResultat })),
@@ -113,6 +114,7 @@ export function construirePaquet(m: ModeleFilRouge = construireModele()) {
       detteNetteAjustee: { detteBrute: aud.tot.dette_fin, tresorerie: aud.tot.cash, detteNette, ajustements: ajustementsDette, detteNetteAjustee: detteNette + ajustementsDette.reduce((s, a) => s + a.montant, 0) },
     },
     fichierDesEcritures: { nom: NOM_FEC, etat: "comptes présentés", ecritures: livres.ecritures.length, lignes: livres.ecritures.reduce((s, e) => s + e.lignes.length, 0), empreinte: sha256(fec) },
+    controlesProbant: moteurs,
     bouclages: { verifiesParLeModele: bouclagesVerifies },
   };
   const corps = JSON.stringify(contenu, null, 2);
