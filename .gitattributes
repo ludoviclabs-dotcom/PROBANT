@@ -1,0 +1,4 @@
+# Fichiers générés comparés octet par octet par les tests (paquet du dossier fil rouge) :
+# toujours extraits en LF, y compris sous Windows avec core.autocrlf=true.
+# Le contenu versionné ne change pas, l'empreinte SHA-256 du paquet non plus.
+/data/demo/**/*.json text eol=lf
