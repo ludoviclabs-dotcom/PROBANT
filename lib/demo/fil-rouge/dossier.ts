@@ -36,25 +36,16 @@ import type { DocumentSource } from "@/lib/rapprochement/types";
 import type { UploadDocument, UploadQualification } from "@/lib/rapprochement/upload-contract";
 import { REFERENTIEL_VERSION } from "@/lib/referentiel/edition";
 import { versFec } from "./fec";
-import { ALTIVERRE_DOSSIER_ID, ALTIVERRE_RAISON_SOCIALE } from "./identite";
+import { ALTIVERRE_DOSSIER_ID, ALTIVERRE_RAISON_SOCIALE, CYCLE_DU_CATALOGUE } from "./identite";
 import { NOM_FEC, genererLivres } from "./ledger";
 import { construireModele, type ModeleFilRouge } from "./model";
-import { DATE_REFERENCE, construireCycles, type CycleFilRouge } from "./pieces";
+import { DATE_REFERENCE, construireCycles } from "./pieces";
 
 /** Horodatage figé de l'import (celui de la liasse du dossier) : mêmes entrées, même snapshot, même empreinte. */
 export const ALTIVERRE_IMPORTED_AT = "2027-03-31T09:00:00.000Z";
 
-/** Cycle du dossier fil rouge → cycle du catalogue de dépôt. */
-export const CYCLE_DU_CATALOGUE: Record<CycleFilRouge["cycle"], string> = {
-  clients: "clients",
-  fournisseurs: "fournisseurs",
-  stocks: "stocks",
-  immobilisations: "immobilisations",
-  tresorerie: "tresorerie",
-  paie: "paie",
-  capitaux: "capitaux-propres",
-  fiscal: "impots-taxes",
-};
+/** Cycle du dossier fil rouge → cycle du catalogue de dépôt (défini dans `identite.ts`, lisible côté navigateur). */
+export { CYCLE_DU_CATALOGUE };
 
 /** Qualification saisie pour chaque cycle, comme dans le panneau de dépôt. */
 export const ALTIVERRE_QUALIFICATION: UploadQualification = {
