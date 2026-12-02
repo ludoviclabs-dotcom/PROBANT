@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { charteFonts } from "@/app/fonts";
 import { ErrorState, LoadingState } from "@/components/synthese/states";
+import { DEMO_DOSSIER_CONTEXT } from "@/lib/dossier/repositories";
 import s from "./shell.module.css";
 
 /**
@@ -37,9 +38,15 @@ export function DossierFailure({ message }: { message: string }) {
           ["Effet", "Aucun résultat n’est affiché tant que le dossier n’est pas résolu."],
         ]}
         actions={
-          <a className={s.gateAction} href="/dashboard/dossier">
-            Choisir un dossier disponible
-          </a>
+          <>
+            <a className={s.gateAction} href="/dashboard/dossier">
+              Choisir un dossier disponible
+            </a>
+            {/* Contexte explicite : reste accessible même si le dossier par défaut ne se charge pas. */}
+            <a className={s.gateAction} href={`/dashboard/synthese?${new URLSearchParams({ organizationId: DEMO_DOSSIER_CONTEXT.organizationId, dossierId: DEMO_DOSSIER_CONTEXT.dossierId })}`}>
+              Ouvrir le dossier historique DEMO SA
+            </a>
+          </>
         }
       />
     </Gate>

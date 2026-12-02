@@ -2,10 +2,14 @@
 import { describe, expect, it } from "vitest";
 import {
   ActiveDossierService,
+  DEFAULT_DOSSIER_CONTEXT,
+  DEMO_DOSSIER_CONTEXT,
   DemoDossierRepository,
   SessionDossierRepository,
   type SessionStoragePort,
 } from "../repositories";
+import { getDossierAltiverre } from "@/lib/demo/fil-rouge/dossier";
+import { ALTIVERRE_CONTEXT } from "@/lib/demo/fil-rouge/identite";
 import { buildSnapshotFromFecDepot } from "../snapshot-builder";
 import type { DossierContext, PostgresDossierRepository } from "../types";
 
@@ -34,10 +38,49 @@ function fixture(dossierId: string, fingerprint: string) {
   });
 }
 
+/** Chargeur du dossier par défaut : le vrai pipeline, côté serveur de test (la route HTTP n'existe pas ici). */
+const altiverre = () => getDossierAltiverre();
+
+describe("dossier par défaut Altiverre SAS 2026", () => {
+  it("s'ouvre par défaut, sans dossier de route ni de session", async () => {
+    const service = new ActiveDossierService(new DemoDossierRepository(altiverre), new SessionDossierRepository(new MemoryStorage()));
+    const resolved = await service.resolve();
+    expect(resolved.context).toEqual(DEFAULT_DOSSIER_CONTEXT);
+    expect(resolved.context).toEqual(ALTIVERRE_CONTEXT);
+    expect(resolved.snapshot.dossier.societe.raisonSociale).toBe("Altiverre SAS");
+    expect(resolved.snapshot.sourceKind).toBe("demo");
+  });
+
+  it("garde DEMO SA accessible par son contexte explicite", async () => {
+    const service = new ActiveDossierService(new DemoDossierRepository(altiverre), new SessionDossierRepository(new MemoryStorage()));
+    const resolved = await service.select(DEMO_DOSSIER_CONTEXT);
+    expect(resolved.snapshot.dossier.societe.raisonSociale).toBe("DEMO SA");
+    // La sélection est retenue : la résolution suivante sans route reste sur DEMO SA.
+    expect((await service.resolve()).snapshot.dossier.id).toBe(DEMO_DOSSIER_CONTEXT.dossierId);
+  });
+
+  it("signale un échec de chargement, sans le remplacer par DEMO SA", async () => {
+    const failing = () => Promise.reject(new Error("Dossier Altiverre SAS 2026 indisponible (HTTP 503)."));
+    const service = new ActiveDossierService(new DemoDossierRepository(failing), new SessionDossierRepository(new MemoryStorage()));
+    await expect(service.resolve()).rejects.toThrow(/Altiverre SAS 2026 indisponible/u);
+    // La liste des dossiers reste lisible : DEMO SA y figure, le dossier par défaut absent n'est pas inventé.
+    const listed = await service.list("session");
+    expect(listed.map((s) => s.dossier.id)).toEqual([DEMO_DOSSIER_CONTEXT.dossierId]);
+  });
+
+  it("liste Altiverre, puis DEMO SA, puis les dossiers de session", async () => {
+    const storage = new MemoryStorage();
+    const sessions = new SessionDossierRepository(storage);
+    await sessions.save({ organizationId: "session", dossierId: "dossier-a" }, fixture("dossier-a", "fingerprint-a"));
+    const service = new ActiveDossierService(new DemoDossierRepository(altiverre), sessions);
+    expect((await service.list("session")).map((s) => s.dossier.id)).toEqual([ALTIVERRE_CONTEXT.dossierId, DEMO_DOSSIER_CONTEXT.dossierId, "dossier-a"]);
+  });
+});
+
 describe("contextual dossier repositories", () => {
-  it("ne remplace jamais un dossier explicitement demandé mais absent par DEMO SA", async () => {
+  it("ne remplace jamais un dossier explicitement demandé mais absent par un dossier de démonstration", async () => {
     const service = new ActiveDossierService(
-      new DemoDossierRepository(), new SessionDossierRepository(new MemoryStorage()),
+      new DemoDossierRepository(altiverre), new SessionDossierRepository(new MemoryStorage()),
     );
     await expect(service.resolve({ organizationId: "org-1", dossierId: "absent" }))
       .rejects.toThrow(/Dossier demandé indisponible/u);

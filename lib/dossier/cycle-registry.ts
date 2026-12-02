@@ -182,7 +182,8 @@ export function projectCycleRows(snapshot: DossierSnapshot, options: { synthetic
         : { label: "Soumettre à la revue", href: "/dashboard/tests", kind: "work" };
     } else if (findings) {
       status = "findings";
-      statusDetail = `${findings.bloquant + findings.majeur + findings.mineur + findings.informatif} constat(s) DEMO SA · revue par cloison`;
+      // Constats du dossier actif, nommé par sa raison sociale (DEMO SA, Altiverre SAS, dossier importé).
+      statusDetail = `${findings.bloquant + findings.majeur + findings.mineur + findings.informatif} constat(s) ${snapshot.dossier.societe.raisonSociale} · revue par cloison`;
       nextAction = openBlocking > 0
         ? { label: `Arbitrer ${openBlocking} constat${openBlocking > 1 ? "s" : ""} bloquant${openBlocking > 1 ? "s" : ""}`, href: "/dashboard/cloisons", kind: "review" }
         : entry.sheet ? { label: `Ouvrir ${entry.sheet.label}`, href: entry.sheet.href, kind: "open" } : { label: "Poursuivre la revue par cloison", href: "/dashboard/cloisons", kind: "review" };

@@ -6,10 +6,33 @@ import type {
   PostgresDossierRepository,
 } from "./types";
 import { buildDemoDossierSnapshot } from "./snapshot-builder";
+import { ALTIVERRE_CONTEXT, ALTIVERRE_SNAPSHOT_ROUTE } from "@/lib/demo/fil-rouge/identite";
 
+/** Dossier historique DEMO SA : toujours accessible (sélecteur, visite guidée, « Ouvrir la démo DEMO SA »). */
 export const DEMO_DOSSIER_CONTEXT: DossierContext = {
   organizationId: "demo",
   dossierId: buildDemoDossierSnapshot().dossier.id,
+};
+
+/** Dossier ouvert par défaut : Altiverre SAS 2026, construit par le pipeline d'un import réel. */
+export const DEFAULT_DOSSIER_CONTEXT: DossierContext = ALTIVERRE_CONTEXT;
+
+export type AltiverreLoader = () => Promise<DossierSnapshot>;
+
+let altiverreEnCours: Promise<DossierSnapshot> | null = null;
+
+/** Chargement navigateur du dossier Altiverre construit côté serveur ; mémoïsé, relancé après un échec. */
+export const fetchAltiverreSnapshot: AltiverreLoader = () => {
+  altiverreEnCours ??= fetch(ALTIVERRE_SNAPSHOT_ROUTE, { headers: { accept: "application/json" } })
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`Dossier Altiverre SAS 2026 indisponible (HTTP ${response.status}).`);
+      return (await response.json()) as DossierSnapshot;
+    })
+    .catch((error: unknown) => {
+      altiverreEnCours = null;
+      throw error;
+    });
+  return altiverreEnCours;
 };
 
 const SESSION_PREFIX = "probant:dossier:v1";
@@ -47,10 +70,16 @@ function parseJson<T>(raw: string | null): T | null {
 }
 
 export class DemoDossierRepository implements DossierRepository {
+  constructor(private readonly loadAltiverre: AltiverreLoader = fetchAltiverreSnapshot) {}
+
   async get(context: DossierContext): Promise<DossierSnapshot | null> {
     if (context.organizationId !== DEMO_DOSSIER_CONTEXT.organizationId) return null;
     if (context.dossierId === DEMO_DOSSIER_CONTEXT.dossierId) {
       return buildDemoDossierSnapshot();
+    }
+    if (context.dossierId === ALTIVERRE_CONTEXT.dossierId) {
+      const snapshot = await this.loadAltiverre();
+      return snapshot.dossier.id === context.dossierId ? snapshot : null;
     }
     const prefix = "demo-scenario-";
     if (!context.dossierId.startsWith(prefix)) return null;
@@ -150,9 +179,9 @@ export class ActiveDossierService {
       throw new Error(`Dossier demandé indisponible: ${context.dossierId}`);
     }
 
-    const demo = await this.demoRepository.get(DEMO_DOSSIER_CONTEXT);
-    if (!demo) throw new Error("Le dossier de demonstration est indisponible.");
-    return { context: DEMO_DOSSIER_CONTEXT, snapshot: demo };
+    const fallback = await this.demoRepository.get(DEFAULT_DOSSIER_CONTEXT);
+    if (!fallback) throw new Error("Le dossier par défaut Altiverre SAS 2026 est indisponible.");
+    return { context: DEFAULT_DOSSIER_CONTEXT, snapshot: fallback };
   }
 
   async save(context: DossierContext, snapshot: DossierSnapshot): Promise<void> {
@@ -175,11 +204,13 @@ export class ActiveDossierService {
   }
 
   async list(organizationId: string): Promise<DossierSnapshot[]> {
-    const [demo, sessions] = await Promise.all([
+    const [altiverre, demo, sessions] = await Promise.all([
+      // La liste reste lisible si le dossier par défaut ne se charge pas : son absence n'est pas une erreur de session.
+      this.demoRepository.get(DEFAULT_DOSSIER_CONTEXT).catch(() => null),
       this.demoRepository.get(DEMO_DOSSIER_CONTEXT),
       this.sessionRepository.list(organizationId),
     ]);
-    return demo ? [demo, ...sessions] : sessions;
+    return [altiverre, demo, ...sessions].filter((snapshot): snapshot is DossierSnapshot => snapshot !== null);
   }
 }
 
