@@ -75,3 +75,10 @@ describe("parcours d'audit Altiverre SAS 2026 — projection du paquet dossier-f
     expect([...new Set(nombres)]).toEqual(["2026"]);
   });
 });
+
+it("engagements hors bilan : l'état de l'annexe vient du constat du point, jamais présumé (A10 absent de l'annexe)", () => {
+  const engagements = parcours.etape3.engagements;
+  expect(engagements.map((e) => e.point)).toEqual(paquet.engagementsHorsBilan.map((e) => e.point));
+  for (const e of engagements) expect(e.constat).toBe(paquet.pointsAudit.find((p) => p.id === e.point)!.constat);
+  expect(engagements.find((e) => e.point === "A10")!.constat).toMatch(/absent de l'annexe/u);
+});

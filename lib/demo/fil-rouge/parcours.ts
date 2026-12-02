@@ -144,7 +144,7 @@ export interface Parcours {
     renvois: Renvoi[];
   };
   etape2: { points: PointProjete[]; compte: { moteur: number; jugement: number; revue: number } };
-  etape3: { groupes: GroupeEcritures[]; nonCorriges: { id: string; constat: string; montant: string }[]; engagements: { point: string; libelle: string; montant: string }[] };
+  etape3: { groupes: GroupeEcritures[]; nonCorriges: { id: string; constat: string; montant: string }[]; engagements: { point: string; libelle: string; montant: string; constat: string }[] };
   etape4: {
     comptes: LigneComptes[];
     passage: { libelle: string; montant: string }[];
@@ -251,7 +251,8 @@ export function projeterParcours(paquet: PaquetParcours, empreinteCalculee?: str
   const etape3: Parcours["etape3"] = {
     groupes,
     nonCorriges: paquet.anomaliesNonCorrigees.map((a) => ({ id: a.id, constat: paquet.pointsAudit.find((p) => p.id === a.id)?.constat ?? "", montant: eur(a.montant) })),
-    engagements: paquet.engagementsHorsBilan.map((e) => ({ point: e.point, libelle: e.libelle, montant: eur(e.montant) })),
+    // L'état de l'annexe (mentionné, absent, confirmé) n'est porté que par le constat du point : il est repris tel quel.
+    engagements: paquet.engagementsHorsBilan.map((e) => ({ point: e.point, libelle: e.libelle, montant: eur(e.montant), constat: paquet.pointsAudit.find((p) => p.id === e.point)?.constat ?? "" })),
   };
 
   /* Étape 4 — comptes audités et synthèse de simulation. */

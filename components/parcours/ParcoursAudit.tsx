@@ -186,10 +186,10 @@ export function ParcoursAudit({ parcours }: { parcours: Parcours }) {
             </ul>
           </div>
           <div>
-            <h3 className={x.sousTitre}>Engagements portés en annexe, sans écriture</h3>
+            <h3 className={x.sousTitre}>Engagements hors bilan, sans écriture : état de l&apos;annexe selon chaque constat</h3>
             <ul className={x.liste}>
               {etape3.engagements.map((e) => (
-                <li key={e.point}><span className={x.pointId}>{e.point}</span> <span className={p.mono}>{e.montant}</span> <span className={p.soft}>— {e.libelle}</span></li>
+                <li key={e.point}><span className={x.pointId}>{e.point}</span> <span className={p.mono}>{e.montant}</span> <span className={p.soft}>— {e.libelle}.</span> {e.constat}</li>
               ))}
             </ul>
           </div>
