@@ -47,7 +47,7 @@ export function EvidenceChain() {
   return (
     <section id="preuve" aria-labelledby="preuve-t" className={s.section}>
       <div className={s.sectionHead}>
-        <span className={s.sectionNum}>03</span>
+        <span className={s.sectionNum}>04 · méthodologie</span>
         <h2 id="preuve-t" className={s.h2}>Dossier de preuve</h2>
       </div>
       <p className={s.sectionLead}>

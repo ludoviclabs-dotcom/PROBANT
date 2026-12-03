@@ -6,7 +6,7 @@ import { LAYERS } from "./content";
 import s from "./landing.module.css";
 
 /**
- * 01 · Trois couches : une frise continue reliée par la ligne de preuve, à la place de trois cartes
+ * 02 · Méthodologie, trois couches : une frise continue reliée par la ligne de preuve, à la place de trois cartes
  * symétriques. Les schémas sont des traits ; ils se tracent à l'entrée dans la fenêtre, une seule fois.
  * Trait plein : droit dur. Tirets : méthode. Pointillé : interne.
  */
@@ -40,9 +40,9 @@ export function LayerFrieze() {
   }, []);
 
   return (
-    <section id="couches" aria-labelledby="couches-t" className={`${s.section} ${s.sectionFirst}`}>
+    <section id="couches" aria-labelledby="couches-t" className={s.section}>
       <div className={s.sectionHead}>
-        <span className={s.sectionNum}>01</span>
+        <span className={s.sectionNum}>02 · méthodologie</span>
         <h2 id="couches-t" className={s.h2}>Trois couches, séparées à chaque étape</h2>
       </div>
       <div ref={groupRef} className={s.layers}>

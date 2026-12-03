@@ -676,14 +676,14 @@ export default function TourStage() {
           sceneRef={sceneRef}
           actions={
             <>
-              <button type="button" className={s.cta} onClick={importMyFec}>
-                Importer mon FEC →
-              </button>
-              <button type="button" className={s.ctaGhost} onClick={quit}>
+              <button type="button" className={s.cta} onClick={quit}>
                 Explorer librement
               </button>
               <button type="button" className={s.ctaGhost} onClick={() => goTo(0)}>
                 Rejouer la visite
+              </button>
+              <button type="button" className={s.ctaGhost} onClick={importMyFec}>
+                Tester avec vos données →
               </button>
             </>
           }

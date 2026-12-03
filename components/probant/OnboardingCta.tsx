@@ -4,7 +4,8 @@
  * Entrée vers le flow d'onboarding (/onboarding), qui reprend le dépôt FEC
  * existant (DepotView) dans un stepper 3 étapes. Posé à droite du bandeau
  * « Mode démo » du tableau de bord (components/instruments/DemoBanner.tsx) :
- * une ligne de texte soulignée, sans bouton flottant ni pastille. L'habillage
+ * une ligne de texte soulignée, sans bouton flottant ni pastille. L'import de ses
+ * propres fichiers est une option secondaire de la démonstration. L'habillage
  * est celui de l'appelant ; ce composant ne porte que le lien et son suivi.
  */
 
@@ -18,7 +19,7 @@ export function OnboardingCta({ className }: { className?: string }) {
       onClick={() => track("cta_clicked", { location: "demo_banner", variant: "banner" })}
       className={className}
     >
-      Importer mon FEC →
+      Tester avec vos données →
     </Link>
   );
 }

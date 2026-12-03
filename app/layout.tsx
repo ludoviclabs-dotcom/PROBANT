@@ -20,9 +20,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PROBANT — Revue analytique des états financiers",
+  title: "PROBANT — Démonstration de revue analytique des états financiers",
   description:
-    "Orchestrateur de conformité analytique : ingestion FEC, détection d'anomalies par cloison, dossier de preuve opposable.",
+    "Dossier de démonstration sur une société fictive, Altiverre SAS : contexte du dossier, méthode de revue du FEC par cloison, livrables d'audit. Aucun résultat ne vaut certification.",
 };
 
 export default function RootLayout({

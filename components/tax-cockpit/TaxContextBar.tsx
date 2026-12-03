@@ -2,7 +2,7 @@
 
 /**
  * Barre de contexte (collante dès 760 px) : exercice et devise, avancement de la revue (une seule instance,
- * responsive), statut d'attention en glyphe + mot et empreinte du snapshot. L'entrée « Importer mon FEC » est
+ * responsive), statut d'attention en glyphe + mot et empreinte du snapshot. L'entrée « Tester avec vos données » est
  * l'action principale de l'en-tête de page (`PageIntro`, app/dashboard/fiscalite/page.tsx).
  * Le référentiel, la politique de statut et les moteurs vivent dans le volet « Méthodologie & traçabilité »
  * (jamais affichés en permanence).
