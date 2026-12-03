@@ -69,6 +69,21 @@ describe("parcours d'audit Altiverre SAS 2026 — projection du paquet dossier-f
     expect(e4.impot.href).toBe("/dashboard/fiscalite?organizationId=demo&dossierId=demo-altiverre-2026");
   });
 
+  it("étape 4 : la passerelle vers la valorisation reprend la dette nette ajustée du paquet, et boucle à zéro", () => {
+    const dn = paquet.passageValorisation.detteNetteAjustee;
+    const passerelle = parcours.etape4.detteNette;
+    // Lue, pas recalculée : la valeur transmise à FinVal Studio est celle du paquet (29 670 417 €).
+    expect(passerelle.ajusteeBrut).toBe(dn.detteNetteAjustee);
+    expect(chiffres(passerelle.ajustee)).toBe(29_670_417);
+    expect(passerelle.bouclage.ecartBrut).toBe(0);
+    const lignes = passerelle.lignes;
+    expect(lignes.map((l) => chiffres(l.montant))).toEqual([dn.detteBrute, -dn.tresorerie, dn.detteNette, ...dn.ajustements.map((a) => a.montant), dn.detteNetteAjustee]);
+    expect(lignes.filter((l) => l.point).map((l) => l.point)).toEqual(["A10", "A11", "A12", "A2"]);
+    expect(lignes.filter((l) => l.total).map((l) => l.libelle)).toEqual(["Dette nette du bilan audité", "Dette nette ajustée"]);
+    // Chaque ajustement renvoie à un point d'audit de l'étape 2.
+    for (const l of lignes.filter((ligne) => ligne.point)) expect(paquet.pointsAudit.some((pt) => pt.id === l.point)).toBe(true);
+  });
+
   it("aucun montant écrit dans la projection : seuls l'exercice et le schéma y figurent en chiffres", () => {
     const source = readFileSync(path.join(process.cwd(), "lib/demo/fil-rouge/parcours.ts"), "utf8");
     const nombres = [...source.matchAll(/(?<![\w./-])\d{3,}(?![\w-])/gu)].map((m) => m[0]);

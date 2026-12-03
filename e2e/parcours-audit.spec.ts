@@ -47,6 +47,23 @@ test.describe("parcours d'audit Altiverre SAS 2026", () => {
     await expect(e4).toContainText(montant(paquet.controlesProbant.impot.audite.ecart));
   });
 
+  test("étape 4 : la passerelle vers la valorisation affiche la dette nette ajustée lue dans le paquet", async ({ page }) => {
+    await ouvrir(page);
+    const dn = paquet.passageValorisation.detteNetteAjustee;
+    const passerelle = page.locator("#etape-4").getByTestId("parcours-dette-nette-ajustee");
+    await expect(passerelle.getByRole("heading", { level: 3, name: /Passerelle vers la valorisation/u })).toBeVisible();
+    await expect(passerelle).toContainText(montant(dn.detteNetteAjustee));
+    await expect(passerelle).toContainText(montant(dn.detteNette));
+    await expect(passerelle).toContainText(/écart de bouclage 0[\s  ]€/u);
+    const registre = passerelle.getByRole("region", { name: /De la dette nette du bilan à la dette nette ajustée/u });
+    const derniere = registre.locator("tbody tr").last();
+    await expect(derniere).toContainText("Dette nette ajustée");
+    await expect(derniere).toContainText(montant(dn.detteNetteAjustee));
+    for (const ajustement of dn.ajustements) {
+      await expect(registre.getByRole("link", { name: ajustement.point, exact: true })).toHaveAttribute("href", `#point-${ajustement.point}`);
+    }
+  });
+
   test("un renvoi ouvre l'écran du moteur sur le dossier Altiverre : rapprochement des stocks de A1", async ({ page }) => {
     await ouvrir(page);
     await page.locator("#point-A1").getByRole("link", { name: /Rapprochement/u }).click();
@@ -66,7 +83,12 @@ test.describe("parcours d'audit Altiverre SAS 2026", () => {
       return etape4 && suiteNav ? etape4.compareDocumentPosition(suiteNav) & Node.DOCUMENT_POSITION_FOLLOWING : 0;
     });
     expect(ordre).toBeTruthy();
-    await expect(suite.getByRole("link", { name: "Suite : la valorisation dans FinVal Studio" })).toHaveAttribute("href", FINVAL_PARCOURS_URL);
+    const lien = suite.getByRole("link", { name: /^Suite : la valorisation dans FinVal Studio/u });
+    await expect(lien).toHaveAttribute("href", FINVAL_PARCOURS_URL);
+    // L'autre site s'ouvre dans un nouvel onglet, annoncé aux lecteurs d'écran.
+    await expect(lien).toHaveAttribute("target", "_blank");
+    await expect(lien).toHaveAttribute("rel", /noopener/u);
+    await expect(lien).toHaveAccessibleName(/nouvel onglet/u);
     await expect(suite).toContainText("FinVal Studio reprend ces comptes audités");
   });
 
@@ -81,12 +103,16 @@ test.describe("parcours d'audit Altiverre SAS 2026", () => {
       await comparaison.scrollIntoViewIfNeeded();
       await testInfo.attach(`parcours-${width}`, { body: await page.screenshot(), contentType: "image/png" });
       // Le lien de suite reste dans la fenêtre, sans élargir la page.
-      const lien = page.getByRole("link", { name: "Suite : la valorisation dans FinVal Studio" });
+      const lien = page.getByRole("link", { name: /^Suite : la valorisation dans FinVal Studio/u });
       await lien.scrollIntoViewIfNeeded();
       const boite = await lien.boundingBox();
       expect(boite!.x).toBeGreaterThanOrEqual(0);
       expect(boite!.x + boite!.width).toBeLessThanOrEqual(width + 0.5);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+      // La passerelle de la dette nette se lit sans défilement horizontal.
+      const passerelle = page.getByRole("region", { name: /De la dette nette du bilan à la dette nette ajustée/u });
+      const d = await passerelle.evaluate((el) => ({ client: el.clientWidth, scroll: el.scrollWidth }));
+      expect(d.scroll, `passerelle à ${width} px`).toBeLessThanOrEqual(d.client + 1);
     });
   }
 });
