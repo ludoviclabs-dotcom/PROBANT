@@ -27,6 +27,10 @@ import { getDemoTaxCockpitSource } from "@/lib/tax/demo";
 import { getAltiverreTaxCockpit } from "@/lib/tax/demo/altiverre";
 import { ALTIVERRE_DOSSIER_ID } from "@/lib/demo/fil-rouge/identite";
 import { TaxDifferenceExplained } from "@/components/tax-cockpit/TaxDifferenceExplained";
+import { CommentaireAuditeur } from "@/components/parcours/CommentaireAuditeur";
+import paquetAltiverre from "@/data/demo/altiverre-2026/paquet-comptes-audites.json";
+import { redigerAnalyses } from "@/lib/demo/fil-rouge/analyses";
+import type { PaquetParcours } from "@/lib/demo/fil-rouge/parcours";
 
 export const metadata = {
   title: "Fiscalité — contrôles & réconciliations · PROBANT",
@@ -63,6 +67,8 @@ export default async function FiscalitePage({
 }) {
   const params = await searchParams;
   const altiverre = readsAltiverre(params) ? getAltiverreTaxCockpit() : null;
+  // Commentaire d'auditeur sur l'écart d'impôt, rédigé à partir du paquet du dossier (montants lus, jamais écrits).
+  const commentaireImpot = altiverre ? redigerAnalyses(paquetAltiverre as unknown as PaquetParcours).ecrans.impot : null;
   const source = altiverre?.source ?? getDemoTaxCockpitSource();
   const bundles = Object.fromEntries(
     TAX_COCKPIT_SCOPES.map((scope) => [scope, buildTaxCockpitDatasets(source, scope)]),
@@ -108,7 +114,12 @@ export default async function FiscalitePage({
         initialOutcome={params.statut ?? "tous"}
         evidenceSource={source}
         afterCalculation={
-          altiverre ? <TaxDifferenceExplained audite={altiverre.ecartAudite} presente={altiverre.ecartPresente} /> : undefined
+          altiverre ? (
+            <>
+              <TaxDifferenceExplained audite={altiverre.ecartAudite} presente={altiverre.ecartPresente} />
+              {commentaireImpot && <CommentaireAuditeur analyse={commentaireImpot} portee="impôt sur les sociétés · Altiverre SAS 2026" />}
+            </>
+          ) : undefined
         }
       />
     </InstrumentPage>

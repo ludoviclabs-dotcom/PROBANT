@@ -796,6 +796,7 @@ export function CloisonsWorkspace({
   scenario = null,
   exposure,
   horsCloison = 0,
+  commentaires,
 }: {
   silos: SiloView[];
   /** `referentiel` : identifiant d'édition porté par le dossier (`referentielVersion`) ;
@@ -806,6 +807,8 @@ export function CloisonsWorkspace({
   exposure: Pick<ExposureDimension, "clusters">;
   /** Constats d'admissibilité du FEC, rattachés à aucune cloison (dossier.admissibilite). */
   horsCloison?: number;
+  /** Contenu ajouté sous le corps d'un silo ouvert, par identifiant de silo (commentaire d'auditeur d'un dossier). */
+  commentaires?: Partial<Record<string, ReactNode>>;
 }) {
   const docs = useMemo(() => buildStatementDocuments(silos, meta), [silos, meta]);
   const documentDisponible = docs.length > 0;
@@ -1178,6 +1181,7 @@ export function CloisonsWorkspace({
                                 decisions={decisions}
                               />
                             )}
+                            {isOpen && commentaires?.[cell.siloId]}
                           </li>
                         );
                       })}

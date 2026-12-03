@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import p from "@/components/charte/page.module.css";
 import { SeverityMark } from "@/components/charte/SeverityMark";
@@ -24,10 +24,11 @@ async function fingerprintFile(file: File): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
   return [...new Uint8Array(digest)].map((v) => v.toString(16).padStart(2, "0")).join("");
 }
-export function CycleUploadPanel() {
-  return <Suspense fallback={null}><CycleUploadPanelInner /></Suspense>;
+/** `commentaires` : commentaire d'auditeur par identifiant de cycle, rendu sous le résultat actif du rapprochement. */
+export function CycleUploadPanel({ commentaires }: { commentaires?: Partial<Record<string, ReactNode>> } = {}) {
+  return <Suspense fallback={null}><CycleUploadPanelInner commentaires={commentaires} /></Suspense>;
 }
-function CycleUploadPanelInner() {
+function CycleUploadPanelInner({ commentaires }: { commentaires?: Partial<Record<string, ReactNode>> }) {
   const { snapshot, updateSnapshot } = useActiveDossier();
   const params = useSearchParams();
   const [cycleId, setCycleId] = useState<string | null>(() => params.get("cycle"));
@@ -165,6 +166,7 @@ function CycleUploadPanelInner() {
     {error && <p role="alert" className={x.blocked}>{error}</p>}
     {changed && history.length > 0 && <p role="status" className={x.statusLine}>Résultats précédents périmés ; comparaison à relancer après l’import ou la qualification.</p>}
     {!changed && active && <RapprochementResult key={active.id} run={active} />}
+    {!changed && active && cycleId && commentaires?.[cycleId]}
     {history.length > 0 && <details className={x.details}><summary>Historique : {history.length} exécution(s) périmée(s)</summary>{history.map((run) => <p key={run.id}>Version {run.version} — périmée — {run.staleReason} ({run.silo.findings.length} anciens constats exclus des résultats actifs)</p>)}</details>}
     {cycleId && <p><button type="button" disabled={busy} onClick={() => selectCycle(null)} className={p.btnQuiet}>Fermer les fichiers ouverts</button></p>}
   </section>;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { AuditCycle, CycleFamily } from "@/lib/audit-cycles/types";
 import { CYCLE_FAMILIES, CYCLE_FAMILY_LABEL } from "@/lib/audit-cycles/types";
 import { computeMateriality, type MaterialityThresholds } from "@/lib/audit/materiality";
@@ -102,7 +102,14 @@ const EXERCISE_OPTIONS: { value: HistoricalExercise; label: string }[] = [
 
 type Trigger = HTMLElement | SVGElement;
 
-export function RiskMappingView({ cycles }: { cycles: AuditCycle[] }) {
+export function RiskMappingView({
+  cycles,
+  commentaire,
+}: {
+  cycles: AuditCycle[];
+  /** Commentaire d'auditeur propre au dossier, fourni par la page (rendu sous l'introduction). */
+  commentaire?: ReactNode;
+}) {
   const uid = useId();
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -410,6 +417,8 @@ export function RiskMappingView({ cycles }: { cycles: AuditCycle[] }) {
           </dl>
         }
       />
+
+      {commentaire}
 
       {/* Barre d'outils : familles, exercice, vue. */}
       <div className={`${p.toolbar} ${s.toolbar}`}>

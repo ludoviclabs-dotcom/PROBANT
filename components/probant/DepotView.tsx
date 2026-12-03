@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useId, useRef, useState } from "react";
+import { Suspense, useId, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { SectionHead } from "@/components/charte/InstrumentPage";
 import p from "@/components/charte/page.module.css";
@@ -88,15 +88,16 @@ async function readApiJson<T>(response: Response): Promise<T> {
   return payload;
 }
 
-export function DepotView() {
+/** `commentairesCycles` : commentaire d'auditeur du dossier par identifiant de cycle, rendu sous le résultat du rapprochement. */
+export function DepotView({ commentairesCycles }: { commentairesCycles?: Partial<Record<string, ReactNode>> } = {}) {
   return (
     <Suspense fallback={null}>
-      <DepotViewInner />
+      <DepotViewInner commentairesCycles={commentairesCycles} />
     </Suspense>
   );
 }
 
-function DepotViewInner() {
+function DepotViewInner({ commentairesCycles }: { commentairesCycles?: Partial<Record<string, ReactNode>> }) {
   const { context: activeContext, snapshot: activeSnapshot } = useActiveDossier();
   const searchParams = useSearchParams();
   const [drag, setDrag] = useState(false);
@@ -260,7 +261,7 @@ function DepotViewInner() {
       id: "cycle",
       label: "Par cycle",
       desc: `${AUDIT_CYCLES.length} cycles disponibles`,
-      content: <CycleUploadPanel />,
+      content: <CycleUploadPanel commentaires={commentairesCycles} />,
     },
   ];
 
