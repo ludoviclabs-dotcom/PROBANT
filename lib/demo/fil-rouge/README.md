@@ -19,6 +19,7 @@ valorisé dans FinVal Studio à partir du paquet de comptes audités.
 | `dossier.ts` | Dossier par défaut de l'application, construit côté serveur par le pipeline d'un import réel |
 | `parcours.ts` | Parcours démonstratif d'audit en quatre étapes (`/dashboard/parcours`), projeté du paquet sans chiffre écrit |
 | `analyses.ts` | Commentaires d'auditeur pré-rédigés (constat, risque, incidence, recommandation) : étapes, points A1 à A17, écrans cycles, FEC, seuils et impôt |
+| `vitrine.ts` | Vitrine démonstrative de l’accueil : contexte du dossier et livrables, projetés depuis le paquet (aucun nombre écrit, test `__tests__/vitrine.test.ts`) |
 
 ## Dossier par défaut de l'application
 

@@ -35,6 +35,8 @@
 
 .nav {
   display: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 4px 28px;
   margin-left: auto;
   font-size: 14px;
@@ -52,6 +54,8 @@
 
 .demoLink {
   margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1014,4 +1018,179 @@
   font-family: var(--pb-font-mono);
   font-size: 12px;
   color: var(--pb-ink-3);
+}
+
+/* ── Cadrage de démonstration : bandeau, contexte du dossier, livrables ───── */
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  min-height: 36px;
+  padding: 6px clamp(20px, 5cqw, 72px);
+  border-bottom: 1px solid var(--pb-rule);
+  font-family: var(--pb-font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pb-ink-2);
+}
+
+.stripStrong {
+  color: var(--pb-ink);
+}
+
+.stripLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--pb-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--pb-rule);
+}
+
+.stripLink:hover {
+  text-decoration-color: var(--pb-ink);
+}
+
+@container (min-width: 900px) {
+  .stripLink {
+    margin-left: auto;
+  }
+}
+
+.heroOption {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--pb-ink-2);
+}
+
+.ownData {
+  margin: 24px 0 0;
+  max-width: 44em;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--pb-ink-2);
+}
+
+.ownDataLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--pb-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--pb-rule);
+}
+
+.ownDataLink:hover {
+  text-decoration-color: var(--pb-ink);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  margin: 40px 0 0;
+  border-top: 1px solid var(--pb-ink);
+  border-bottom: 1px solid var(--pb-rule);
+}
+
+/* Le filet bas de la liste recouvre celui de la dernière rangée : la ligne reste continue quand elle est incomplète. */
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin-bottom: -1px;
+  padding: 16px 24px 16px 0;
+  border-bottom: 1px solid var(--pb-rule);
+}
+
+.factLabel {
+  font-family: var(--pb-font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pb-ink-3);
+}
+
+.factValue {
+  margin: 0;
+  font-family: var(--pb-font-serif);
+  font-size: 26px;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.factNote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--pb-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.deliverables {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--pb-ink);
+}
+
+.deliverable {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--pb-rule);
+}
+
+.deliverableTitle {
+  margin: 0;
+  font-family: var(--pb-font-serif);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.deliverableText {
+  grid-column: 2;
+  margin: 0;
+  max-width: 44em;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--pb-ink-2);
+}
+
+.deliverableLink {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 15px;
+  color: var(--pb-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--pb-rule);
+  white-space: nowrap;
+}
+
+.deliverableLink:hover {
+  color: var(--pb-verif);
+  text-decoration-color: var(--pb-verif);
+}
+
+@container (min-width: 900px) {
+  .deliverable {
+    grid-template-columns: 32px minmax(0, 16em) minmax(0, 1fr) auto;
+    gap: 4px 24px;
+  }
+  .deliverableText,
+  .deliverableLink {
+    grid-column: auto;
+  }
 }

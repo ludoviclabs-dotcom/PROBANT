@@ -16,10 +16,10 @@ const LEGEND: { label: string; width: number; dash?: string; color: string }[] =
 ];
 
 /**
- * Hero : titre et deux entrées à gauche, flux FEC de DEMO SA à droite (il déborde sous la marge). Typographie
- * seule, aucune carte. Entrée : fondu et translation de 8 px, cascade de 40 ms, sous 900 ms au total.
+ * Hero : titre et entrées à gauche (visite guidée, synthèse du dossier, puis l'import de ses propres fichiers en
+ * option secondaire), flux FEC de DEMO SA à droite (il déborde sous la marge). Typographie seule, aucune carte. Entrée : fondu et translation de 8 px, cascade de 40 ms, sous 900 ms au total.
  */
-export function Hero() {
+export function Hero({ dossier }: { dossier: string }) {
   const textRef = useRef<HTMLDivElement>(null);
   const width = useViewportWidth();
   const wide = width >= WIDE_MIN;
@@ -42,24 +42,30 @@ export function Hero() {
     <section aria-labelledby="hero-t" className={s.hero}>
       <div ref={textRef} className={s.heroText}>
         <p data-a="txt" className={s.eyebrow}>
-          Orchestrateur de conformité analytique
+          Démonstration de revue analytique
           <br />
           des états financiers français
         </p>
         <h1 id="hero-t" data-a="txt" className={s.h1}>
-          Du grand livre au constat opposable.
+          Du grand livre aux comptes audités.
         </h1>
         <p data-a="txt" className={s.lead}>
-          Ingestion du FEC, détection d’anomalies par cloison comptable, dossier de preuve validé par l’auditeur. Chaque écart porte son montant, son seuil et sa source normative.
+          Une démonstration sur une société fictive, {dossier} : le contexte du dossier, la méthode de revue, puis les livrables. Chaque écart porte son montant, son seuil et sa source normative.
         </p>
         <div data-a="txt" className={s.ctas}>
           <DemoLauncher className={s.ctaPrimary}>
             Lancer la visite guidée <span className={s.ctaMeta}>· {TOUR_DURATION_LABEL}</span>
           </DemoLauncher>
           <Link href="/dashboard/synthese" className={s.ctaSecondary}>
-            Ouvrir la démo d’analyse FEC →
+            Ouvrir la synthèse du dossier →
           </Link>
         </div>
+        <p data-a="txt" className={s.heroOption}>
+          <Link href="/onboarding" className={s.ownDataLink}>
+            Tester avec vos données →
+          </Link>{" "}
+          import de vos propres fichiers, en option.
+        </p>
         <div data-a="txt" className={s.legend}>
           {LEGEND.map((item) => (
             <span key={item.label} className={s.legendItem}>
@@ -72,7 +78,7 @@ export function Hero() {
           <span>: jamais mélangés</span>
         </div>
         <p data-a="txt" className={s.caption}>
-          Démo : société fictive DEMO SA, exercice 2024. Les lignes ci-contre sont celles de son FEC.
+          Illustration : les lignes ci-contre sont celles du FEC de DEMO SA, exercice 2024, autre société fictive de la démonstration. Le dossier ouvert par défaut est {dossier}.
         </p>
       </div>
       <FecFlowView narrow={!wide} viewportWidth={width} />

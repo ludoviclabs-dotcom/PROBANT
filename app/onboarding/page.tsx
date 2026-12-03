@@ -65,11 +65,13 @@ function OnboardingContent() {
     <div className="mx-auto max-w-3xl p-6">
       <div className="mb-6">
         <h1 className="text-lg font-bold text-[var(--pb-text)]">
-          Démarrer avec votre dossier
+          Tester avec vos données
         </h1>
         <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-[var(--pb-text-muted)]">
-          Importez votre FEC, paramétrez le dossier puis générez la
-          cartographie des risques — en trois étapes.
+          Option de la démonstration : importez votre FEC, paramétrez le
+          dossier puis générez la cartographie des risques, en trois étapes.
+          Le dossier de démonstration Altiverre SAS, société fictive, reste
+          accessible depuis le parcours d&apos;audit.
         </p>
       </div>
 

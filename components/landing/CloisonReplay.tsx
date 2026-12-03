@@ -72,7 +72,7 @@ export function CloisonReplay() {
       <div className={s.sticky} style={{ height: vh }}>
         <div className={s.cloText}>
           <div className={s.cloHead}>
-            <span className={s.sectionNum}>02</span>
+            <span className={s.sectionNum}>03 · méthodologie</span>
             <h2 id="clo-t" className={s.h2Clo}>Revue par cloison</h2>
           </div>
           <p className={s.cloLead}>

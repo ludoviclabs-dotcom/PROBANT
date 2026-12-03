@@ -10,7 +10,7 @@ export function NormativeIndex({ families, total }: { families: NormativeFamily[
   return (
     <section id="normatif" aria-labelledby="norm-t" className={s.section}>
       <div className={s.sectionHead}>
-        <span className={s.sectionNum}>04</span>
+        <span className={s.sectionNum}>05 · référentiel</span>
         <h2 id="norm-t" className={s.h2}>Audit Normatif 360</h2>
       </div>
       <p className={s.sectionLeadWide}>
