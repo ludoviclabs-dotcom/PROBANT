@@ -4,11 +4,14 @@
  * Toutes les valeurs arrivent projetées et formatées par `projeterParcours`
  * (lib/demo/fil-rouge/parcours.ts), lues dans le paquet `dossier-fil-rouge/1`.
  * Aucun calcul ici ; aucun état : les détails se déplient avec <details>.
+ * Les commentaires d'auditeur arrivent rédigés par `redigerAnalyses` (lib/demo/fil-rouge/analyses.ts).
  */
 import Link from "next/link";
 import { SectionHead } from "@/components/charte/InstrumentPage";
 import p from "@/components/charte/page.module.css";
+import type { Analyses } from "@/lib/demo/fil-rouge/analyses";
 import type { Parcours, PointProjete, Renvoi } from "@/lib/demo/fil-rouge/parcours";
+import { CommentaireAuditeur, CommentaireAuditeurReplie } from "./CommentaireAuditeur";
 import x from "./parcours.module.css";
 
 const ETAPES = [
@@ -60,8 +63,9 @@ function Registre({ caption, children, head }: { caption: string; head: React.Re
   );
 }
 
-export function ParcoursAudit({ parcours }: { parcours: Parcours }) {
+export function ParcoursAudit({ parcours, analyses }: { parcours: Parcours; analyses: Analyses }) {
   const { etape1, etape2, etape3, etape4 } = parcours;
+  const analyseDuPoint = new Map(analyses.points.map((a) => [a.id, a]));
   return (
     <div className={x.parcours}>
       <p className={x.provenance}>
@@ -110,6 +114,7 @@ export function ParcoursAudit({ parcours }: { parcours: Parcours }) {
           ))}
         </ul>
         <Renvois renvois={etape1.renvois} />
+        <CommentaireAuditeur analyse={analyses.etapes["etape-1"]} portee="étape 1 · comptes présentés" />
       </section>
 
       {/* ── 02 Contrôles et anomalies ── */}
@@ -134,9 +139,11 @@ export function ParcoursAudit({ parcours }: { parcours: Parcours }) {
               <p className={`${x.provenanceLigne} ${p.soft}`}>{pt.provenance}</p>
               <Renvois renvois={pt.renvois} />
               <p className={`${p.faint} ${x.pieces}`}>Pièces : {pt.pieces.join(" · ")}</p>
+              {analyseDuPoint.has(pt.id) && <CommentaireAuditeurReplie analyse={analyseDuPoint.get(pt.id)!} portee={pt.id} />}
             </li>
           ))}
         </ol>
+        <CommentaireAuditeur analyse={analyses.etapes["etape-2"]} portee="étape 2 · contrôles et anomalies" />
       </section>
 
       {/* ── 03 Écritures d'ajustement ── */}
@@ -194,6 +201,7 @@ export function ParcoursAudit({ parcours }: { parcours: Parcours }) {
             </ul>
           </div>
         </div>
+        <CommentaireAuditeur analyse={analyses.etapes["etape-3"]} portee="étape 3 · écritures d'ajustement" />
       </section>
 
       {/* ── 04 Comptes audités et synthèse de simulation ── */}
@@ -263,6 +271,7 @@ export function ParcoursAudit({ parcours }: { parcours: Parcours }) {
             </p>
           </div>
         </div>
+        <CommentaireAuditeur analyse={analyses.etapes["etape-4"]} portee="étape 4 · comptes audités et synthèse" />
       </section>
     </div>
   );

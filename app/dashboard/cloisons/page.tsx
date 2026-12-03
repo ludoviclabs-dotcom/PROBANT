@@ -1,6 +1,10 @@
 import { InstrumentPage, PageIntro } from "@/components/charte/InstrumentPage";
 import { ActiveCloisons } from "@/components/probant/ActiveCloisons";
 import { CloisonsViewLive } from "@/components/probant/CloisonsViewLive";
+import { CommentaireAltiverre } from "@/components/parcours/CommentaireAltiverre";
+import paquet from "@/data/demo/altiverre-2026/paquet-comptes-audites.json";
+import { redigerAnalyses } from "@/lib/demo/fil-rouge/analyses";
+import type { PaquetParcours } from "@/lib/demo/fil-rouge/parcours";
 
 export default async function CloisonsPage({
   searchParams,
@@ -21,5 +25,7 @@ export default async function CloisonsPage({
       </InstrumentPage>
     );
   }
-  return <ActiveCloisons />;
+  // Le commentaire du contrôle du FEC ne s'affiche que sur le dossier Altiverre SAS 2026 (CommentaireAltiverre).
+  const fec = redigerAnalyses(paquet as unknown as PaquetParcours).ecrans.fec;
+  return <ActiveCloisons commentaires={{ journaux: <CommentaireAltiverre analyse={fec} portee="contrôle du fichier des écritures · Altiverre SAS 2026" /> }} />;
 }

@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useActiveDossierSnapshot } from "@/lib/dossier/client";
 import { sirenRenseigne } from "@/lib/dossier/siren";
 import { projectSnapshotExposure } from "@/lib/synthesis/exposure";
 import { CloisonsWorkspace } from "./CloisonsWorkspace";
 
-export function ActiveCloisons() {
+/** `commentaires` : contenu ajouté sous le corps d'un silo ouvert, par identifiant de silo (fourni par la page). */
+export function ActiveCloisons({ commentaires }: { commentaires?: Partial<Record<string, ReactNode>> } = {}) {
   const snapshot = useActiveDossierSnapshot();
   const activeDossier = snapshot.dossier;
   // Identité et origine du dossier actif, comme le bandeau du tableau de bord.
@@ -27,6 +28,7 @@ export function ActiveCloisons() {
       scenario={snapshot.calculationContext.scenarioMeta ?? null}
       exposure={exposure}
       horsCloison={activeDossier.admissibilite.length}
+      commentaires={commentaires}
     />
   );
 }
