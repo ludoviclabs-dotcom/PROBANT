@@ -50,6 +50,9 @@ export interface PaquetParcours {
   journalAjustement: Ecriture[];
   anomaliesNonCorrigees: { id: string; montant: number }[];
   engagementsHorsBilan: { libelle: string; montant: number; point: string }[];
+  passageValorisation: {
+    detteNetteAjustee: { detteBrute: number; tresorerie: number; detteNette: number; ajustements: { libelle: string; montant: number; point: string }[]; detteNetteAjustee: number };
+  };
   fichierDesEcritures: { nom: string; etat: string; ecritures: number; lignes: number; empreinte: string };
   controlesProbant: {
     fichierDesEcritures: { lignesLues: number; erreursDeLecture: number; admissible: boolean; observations: { regle: string; gravite: string; titre: string; lignes: number }[] };
@@ -158,6 +161,13 @@ export interface Parcours {
       indicateurBrut: string;
     };
     impot: { ecart: string; explication: { libelle: string; reference: string; montant: string }[]; nonExplique: string; href: string };
+    /** Passerelle vers la valorisation : de la dette nette du bilan audité à la dette nette ajustée, telle que le paquet la transmet. */
+    detteNette: {
+      lignes: { libelle: string; point: string | null; montant: string; total: boolean }[];
+      ajustee: string;
+      ajusteeBrut: number;
+      bouclage: { ecart: string; ecartBrut: number };
+    };
   };
 }
 
@@ -284,6 +294,22 @@ export function projeterParcours(paquet: PaquetParcours, empreinteCalculee?: str
   ];
   const ia = pc.impot.audite;
 
+  /* Passerelle vers la valorisation : dette nette du bilan, ajustements de l'audit, dette nette ajustée (lue, non recalculée). */
+  const dn = paquet.passageValorisation.detteNetteAjustee;
+  const bouclageDette = dn.detteBrute - dn.tresorerie + dn.ajustements.reduce((somme, a) => somme + a.montant, 0) - dn.detteNetteAjustee;
+  const detteNette = {
+    lignes: [
+      { libelle: "Dette financière brute", point: null, montant: eur(dn.detteBrute), total: false },
+      { libelle: "Trésorerie", point: null, montant: eurSigne(-dn.tresorerie), total: false },
+      { libelle: "Dette nette du bilan audité", point: null, montant: eur(dn.detteNette), total: true },
+      ...dn.ajustements.map((a) => ({ libelle: a.libelle, point: a.point, montant: eurSigne(a.montant), total: false })),
+      { libelle: "Dette nette ajustée", point: null, montant: eur(dn.detteNetteAjustee), total: true },
+    ],
+    ajustee: eur(dn.detteNetteAjustee),
+    ajusteeBrut: dn.detteNetteAjustee,
+    bouclage: { ecart: eurSigne(bouclageDette), ecartBrut: bouclageDette },
+  };
+
   return {
     societe: paquet.societe.denomination,
     avertissement: paquet.avertissement,
@@ -307,6 +333,7 @@ export function projeterParcours(paquet: PaquetParcours, empreinteCalculee?: str
         nonExplique: eur(ia.ecartNonExplique),
         href: ecran("/dashboard/fiscalite"),
       },
+      detteNette,
     },
   };
 }

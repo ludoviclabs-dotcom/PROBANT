@@ -273,6 +273,26 @@ export function ParcoursAudit({ parcours, analyses }: { parcours: Parcours; anal
           </div>
         </div>
         <CommentaireAuditeur analyse={analyses.etapes["etape-4"]} portee="étape 4 · comptes audités et synthèse" />
+        {/* Passerelle vers la valorisation : la dette nette ajustée que le paquet transmet à FinVal Studio. */}
+        <div className={x.passerelle} data-testid="parcours-dette-nette-ajustee">
+          <h3 className={x.sousTitre}>Passerelle vers la valorisation : dette nette ajustée</h3>
+          <p className={x.texte}>
+            Le paquet transmet à FinVal Studio une dette nette ajustée de <span className={p.mono}>{etape4.detteNette.ajustee}</span> :
+            la dette nette du bilan audité, complétée par les dettes que l&apos;audit a mises au jour. C&apos;est elle qui fait passer
+            de la valeur d&apos;entreprise à la valeur des titres.
+          </p>
+          <Registre caption={`De la dette nette du bilan à la dette nette ajustée (écart de bouclage ${etape4.detteNette.bouclage.ecart})`} head={<tr><th scope="col">Poste</th><th scope="col" className={p.num}>Montant</th></tr>}>
+            {etape4.detteNette.lignes.map((l) => (
+              <tr key={l.libelle} className={l.total ? x.total : undefined}>
+                <th scope="row">
+                  {l.libelle}
+                  {l.point ? <> <a href={`#point-${l.point}`} className={x.lien}>{l.point}</a></> : null}
+                </th>
+                <td className={`${p.num} ${p.mono}`}>{l.montant}</td>
+              </tr>
+            ))}
+          </Registre>
+        </div>
       </section>
 
       {/* ── Suite : la valorisation, sur le site FinVal Studio (adresse dans lib/config/finval.ts) ── */}
@@ -282,10 +302,12 @@ export function ParcoursAudit({ parcours, analyses }: { parcours: Parcours; anal
         </p>
         <p className={x.renvoiSeul}>
           <span className={p.key}>Valorisation</span>{" "}
-          <a href={FINVAL_PARCOURS_URL} className={x.lien}>
+          <a href={FINVAL_PARCOURS_URL} target="_blank" rel="noopener noreferrer" className={x.lien}>
             Suite : la valorisation dans FinVal Studio
+            <span aria-hidden="true"> ↗</span>
+            <span className={x.horsEcran}> (site FinVal Studio, nouvel onglet)</span>
           </a>
-          <span className={p.soft}> · site FinVal Studio</span>
+          <span className={p.soft} aria-hidden="true"> · site FinVal Studio, nouvel onglet</span>
         </p>
       </nav>
     </div>
