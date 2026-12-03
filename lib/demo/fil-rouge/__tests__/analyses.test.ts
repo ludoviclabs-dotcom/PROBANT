@@ -72,7 +72,9 @@ describe("analyses métier du dossier Altiverre SAS 2026", () => {
   it("aucun montant écrit dans le code qui rédige", () => {
     const source = readFileSync(path.join(process.cwd(), "lib/demo/fil-rouge/analyses.ts"), "utf8")
       .replace(/\/\*[\s\S]*?\*\//gu, "")
-      .replace(/^\s*\/\/.*$/gmu, "");
+      .replace(/^\s*\/\/.*$/gmu, "")
+      // Une référence d'article (« art. L. 227-10 ») n'est pas un montant.
+      .replace(/art\. [LRD]\. \d+(?:-\d+)*/gu, "");
     // Seule la clé d'exercice du paquet (exercices["2026"]) s'écrit en chiffres.
     expect((source.match(/\d{3,}/gu) ?? []).filter((n) => n !== "2026")).toEqual([]);
     expect(source.match(/\d[\s  ]*€/gu) ?? []).toEqual([]);
@@ -93,6 +95,13 @@ describe("analyses métier du dossier Altiverre SAS 2026", () => {
     expect(a17.incidence).toContain("Point de jugement : aucune règle ne le détecte");
     expect(a17.incidence).toContain("Sans effet sur le résultat");
     expect(a17.incidence).toMatch(montantFr(paquet.exercices["2026"].presente.compteDeResultat.prix_exc));
+  });
+
+  it("A16 : en SAS à associé unique, mention au registre des décisions et non approbation (C. com., art. L. 227-10)", () => {
+    expect(paquet.pointsAudit.find((p) => p.id === "A13")?.pieces).toContain("Décision de l'associé unique");
+    const a16 = pointAnalyse("A16");
+    expect(a16.recommandation).toContain("mentionnée au registre des décisions (Code de commerce, art. L. 227-10, dernier alinéa)");
+    expect(a16.recommandation).not.toMatch(/procédure d'approbation/u);
   });
 
   it("A1 : effet du paquet et écart du rapprochement des stocks", () => {

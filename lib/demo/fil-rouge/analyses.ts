@@ -220,9 +220,9 @@ export function redigerAnalyses(paquet: PaquetParcours): Analyses {
       recommandation: "Sélectionner les écritures manuelles tardives relevées pour un test sur pièces.",
     }),
     A16: (p) => ({
-      risque: "Parties liées : un loyer versé à une société de la famille du dirigeant, éloigné de la valeur de marché, doit suivre la procédure des conventions et être porté à la connaissance de l'associé.",
+      risque: "Parties liées : un loyer versé à une société de la famille du dirigeant, éloigné de la valeur de marché, peut constituer une convention conclue par personne interposée avec le dirigeant ; non tracée, elle échappe à l'information de l'associé unique et de l'annexe.",
       incidence: incidence(p, "Aucune écriture : l'enjeu est l'information de l'associé et de l'annexe."),
-      recommandation: "Vérifier que la convention a suivi la procédure d'approbation prévue par les statuts et la loi, et documenter l'écart avec la valeur de marché estimée.",
+      recommandation: "Société à associé unique (décision citée en A13) : aucune approbation sur rapport n'est prévue, la convention est seulement mentionnée au registre des décisions (Code de commerce, art. L. 227-10, dernier alinéa). Qualifier le lien avec la SCI, vérifier cette mention au registre et documenter l'écart avec la valeur de marché estimée.",
     }),
     A17: (p) => ({
       risque: "Présentation du compte de résultat : une cession classée en exceptionnel sous-évalue le résultat d'exploitation et fausse la lecture de la performance.",

@@ -49,8 +49,13 @@ le dossier actif est Altiverre SAS 2026.
   `__tests__/analyses.test.ts` refuse tout montant absent du paquet et tout montant écrit dans `analyses.ts`.
 - Le constat d'un point est celui du paquet, repris tel quel ; A17 est présenté comme un point de jugement.
 - La « matérialité indicative » de R-IN-002 est toujours présentée comme un indicateur brut, jamais comme un seuil.
-- Les risques et recommandations sont des raisonnements d'audit génériques : ils ne citent aucun article qui ne
-  figure pas déjà dans le paquet (CGI, art. 235 ter ZC et 238 bis) et ne constituent aucune opinion.
+- Les risques et recommandations sont des raisonnements d'audit génériques et ne constituent aucune opinion. Ils
+  citent les articles du paquet (CGI, art. 235 ter ZC et 238 bis) et un seul texte lu en plus :
+  - A16 : Code de commerce, art. L. 227-10, dernier alinéa (version issue de l'ordonnance n° 2017-747 du
+    4 mai 2017, en vigueur depuis le 6 mai 2017, lue sur Légifrance le 3 décembre 2026). La société n'ayant qu'un
+    associé (décision de l'associé unique, A13), une convention avec le dirigeant, directement ou par personne
+    interposée, est seulement mentionnée au registre des décisions : la recommandation vise cette mention, pas une
+    approbation sur rapport. Que la SCI familiale soit une personne interposée reste à qualifier par l'auditeur.
 
 ## Régénérer
 
