@@ -18,6 +18,7 @@ valorisé dans FinVal Studio à partir du paquet de comptes audités.
 | `identite.ts` | Identité du dossier par défaut (contexte, route, fiche du sélecteur), importable côté navigateur |
 | `dossier.ts` | Dossier par défaut de l'application, construit côté serveur par le pipeline d'un import réel |
 | `parcours.ts` | Parcours démonstratif d'audit en quatre étapes (`/dashboard/parcours`), projeté du paquet sans chiffre écrit |
+| `analyses.ts` | Commentaires d'auditeur pré-rédigés (constat, risque, incidence, recommandation) : étapes, points A1 à A17, écrans cycles, FEC, seuils et impôt |
 
 ## Dossier par défaut de l'application
 
@@ -35,6 +36,21 @@ servi par la route statique `/api/demo/dossiers/altiverre-2026` et construit par
 DEMO SA et les scénarios historiques restent dans le sélecteur (onglet « Simulation » du dépôt) et s'ouvrent par un
 contexte explicite. Le cockpit Fiscalité lit la liasse d'Altiverre (comptes audités) par défaut et affiche l'écart
 d'impôt expliqué ; un lien qui désigne DEMO SA, un scénario ou un dossier de session garde le jeu fiscal synthétique.
+
+## Commentaires d'auditeur
+
+`analyses.ts` rédige, à partir du paquet, un commentaire en quatre temps (constat, risque, incidence sur les
+comptes, recommandation) pour chaque étape du parcours, chaque point A1 à A17 et quatre écrans : le résultat du
+rapprochement de chaque cycle (Dépôt), le silo « Journaux & écritures » (Cloisons), la Cartographie des risques
+(seuils) et le cockpit Fiscalité (écart d'impôt). Sur les écrans partagés, le commentaire ne s'affiche que lorsque
+le dossier actif est Altiverre SAS 2026.
+
+- Chaque montant cité est lu dans le paquet ; aucun n'est dérivé (aucune somme citée). Le test
+  `__tests__/analyses.test.ts` refuse tout montant absent du paquet et tout montant écrit dans `analyses.ts`.
+- Le constat d'un point est celui du paquet, repris tel quel ; A17 est présenté comme un point de jugement.
+- La « matérialité indicative » de R-IN-002 est toujours présentée comme un indicateur brut, jamais comme un seuil.
+- Les risques et recommandations sont des raisonnements d'audit génériques : ils ne citent aucun article qui ne
+  figure pas déjà dans le paquet (CGI, art. 235 ter ZC et 238 bis) et ne constituent aucune opinion.
 
 ## Régénérer
 
