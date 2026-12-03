@@ -120,6 +120,15 @@
 }
 
 .renvois li,
+/* Suite du parcours : la valorisation sur le site FinVal Studio. */
+.suite {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pb-rule);
+}
+
 .renvoiSeul {
   display: flex;
   flex-wrap: wrap;

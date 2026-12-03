@@ -9,6 +9,7 @@
 import Link from "next/link";
 import { SectionHead } from "@/components/charte/InstrumentPage";
 import p from "@/components/charte/page.module.css";
+import { FINVAL_PARCOURS_URL } from "@/lib/config/finval";
 import type { Analyses } from "@/lib/demo/fil-rouge/analyses";
 import type { Parcours, PointProjete, Renvoi } from "@/lib/demo/fil-rouge/parcours";
 import { CommentaireAuditeur, CommentaireAuditeurReplie } from "./CommentaireAuditeur";
@@ -273,6 +274,20 @@ export function ParcoursAudit({ parcours, analyses }: { parcours: Parcours; anal
         </div>
         <CommentaireAuditeur analyse={analyses.etapes["etape-4"]} portee="étape 4 · comptes audités et synthèse" />
       </section>
+
+      {/* ── Suite : la valorisation, sur le site FinVal Studio (adresse dans lib/config/finval.ts) ── */}
+      <nav aria-label="Suite du parcours" className={x.suite} data-testid="parcours-suite-finval">
+        <p className={x.texte}>
+          FinVal Studio reprend ces comptes audités pour valoriser Altiverre SAS, des hypothèses à la fourchette de valeur.
+        </p>
+        <p className={x.renvoiSeul}>
+          <span className={p.key}>Valorisation</span>{" "}
+          <a href={FINVAL_PARCOURS_URL} className={x.lien}>
+            Suite : la valorisation dans FinVal Studio
+          </a>
+          <span className={p.soft}> · site FinVal Studio</span>
+        </p>
+      </nav>
     </div>
   );
 }
