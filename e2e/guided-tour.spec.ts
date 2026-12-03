@@ -62,7 +62,9 @@ for (const width of [1440, 1024, 390]) {
     }
 
     // La conclusion reste affichée et propose la suite.
-    await expect(page.getByRole("button", { name: "Importer mon FEC →" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Explorer librement" })).toBeVisible();
+    // L'import de ses propres fichiers reste proposé, en option secondaire.
+    await expect(page.getByRole("button", { name: "Tester avec vos données →" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Rejouer la visite" })).toBeVisible();
   });
 }
