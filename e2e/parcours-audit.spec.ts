@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
+import { FINVAL_PARCOURS_URL } from "../lib/config/finval";
+
 /**
  * PR B — parcours démonstratif d'audit, Altiverre SAS 2026 (/dashboard/parcours).
  *
@@ -54,6 +56,20 @@ test.describe("parcours d'audit Altiverre SAS 2026", () => {
     await expect(resultat).toContainText(new RegExp(`398${NBSP}000,00${NBSP}€`, "u"));
   });
 
+  test("fin du parcours : la suite mène au parcours de valorisation de FinVal Studio", async ({ page }) => {
+    await ouvrir(page);
+    const suite = page.getByRole("navigation", { name: "Suite du parcours" });
+    // La suite vient après la quatrième étape, en fin de parcours.
+    const ordre = await page.evaluate(() => {
+      const etape4 = document.getElementById("etape-4");
+      const suiteNav = document.querySelector('[data-testid="parcours-suite-finval"]');
+      return etape4 && suiteNav ? etape4.compareDocumentPosition(suiteNav) & Node.DOCUMENT_POSITION_FOLLOWING : 0;
+    });
+    expect(ordre).toBeTruthy();
+    await expect(suite.getByRole("link", { name: "Suite : la valorisation dans FinVal Studio" })).toHaveAttribute("href", FINVAL_PARCOURS_URL);
+    await expect(suite).toContainText("FinVal Studio reprend ces comptes audités");
+  });
+
   for (const width of [390, 1024, 1440]) {
     test(`largeur ${width} px : aucun défilement horizontal de page, comparaison lisible sans défilement`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
@@ -64,6 +80,13 @@ test.describe("parcours d'audit Altiverre SAS 2026", () => {
       expect(m.scroll, `comparaison à ${width} px`).toBeLessThanOrEqual(m.client + 1);
       await comparaison.scrollIntoViewIfNeeded();
       await testInfo.attach(`parcours-${width}`, { body: await page.screenshot(), contentType: "image/png" });
+      // Le lien de suite reste dans la fenêtre, sans élargir la page.
+      const lien = page.getByRole("link", { name: "Suite : la valorisation dans FinVal Studio" });
+      await lien.scrollIntoViewIfNeeded();
+      const boite = await lien.boundingBox();
+      expect(boite!.x).toBeGreaterThanOrEqual(0);
+      expect(boite!.x + boite!.width).toBeLessThanOrEqual(width + 0.5);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     });
   }
 });
